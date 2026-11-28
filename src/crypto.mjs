@@ -1,5 +1,11 @@
 import * as openpgp from 'openpgp';
 
+const decryptConfig = {
+    allowUnauthenticatedMessages: false,
+    allowUnauthenticatedStream: false,
+    maxDecompressedMessageSize: 50 * 1024 * 1024,
+};
+
 const config = {
     aeadProtect: false,
     preferredSymmetricAlgorithm: openpgp.enums.symmetric.aes256,
@@ -50,8 +56,8 @@ export async function encryptWithPublicKey(
 async function readMessage(data) {
     return openpgp.readMessage(
         typeof data === 'string'
-            ? { armoredMessage: data }
-            : { binaryMessage: data }
+            ? { armoredMessage: data, config: decryptConfig }
+            : { binaryMessage: data, config: decryptConfig }
     );
 }
 
@@ -61,7 +67,7 @@ export async function decryptWithPassword(data, password) {
     const result = await openpgp.decrypt({
         message,
         passwords: [password],
-        format: 'binary',
+        format: 'binary', config: decryptConfig
     });
 
     return {
@@ -91,7 +97,7 @@ export async function decryptWithPrivateKey(
     const result = await openpgp.decrypt({
         message,
         decryptionKeys: key,
-        format: 'binary',
+        format: 'binary', config: decryptConfig
     });
 
     return {

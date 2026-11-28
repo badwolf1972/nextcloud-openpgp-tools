@@ -1,4 +1,18 @@
-import { canSaveToFolder } from './transfer.mjs';
+import {
+    readFile,
+    downloadFile,
+    validateFilename,
+    MAX_FILE_SIZE,
+} from './transfer.mjs';
+
+import {
+    encryptWithPassword,
+    encryptWithPublicKey,
+    decryptWithPassword,
+    decryptWithPrivateKey,
+} from './crypto.mjs';
+
+import { readKey } from 'openpgp';
 
 export function showOpenPGPDialog(node, folder, decrypt = false) {
     return new Promise(resolve => {
@@ -89,10 +103,15 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
         dialog.querySelector('label[for="pgp-key"]').textContent =
             decrypt ? 'Private PGP key' : 'Recipient public PGP key';
 
-        if (!canSaveToFolder(folder)) {
-            $('pgp-destination').options[0].disabled = true;
-            $('pgp-destination').value = 'download';
-        }
+        // Download-only during initial browser testing.
+        $('pgp-destination').options[0].disabled = true;
+        $('pgp-destination').value = 'download';
+
+        let busy = false;
+
+        dialog.addEventListener('cancel', event => {
+            if (busy) event.preventDefault();
+        });
 
         function updateMethod() {
             const keyMode = $('pgp-method').value === 'key';
@@ -121,12 +140,184 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
 
         $('pgp-cancel').addEventListener('click', () => dialog.close());
 
-        dialog.querySelector('form').addEventListener('submit', event => {
-            event.preventDefault();
+        dialog.querySelector('form').addEventListener(
+            'submit', async event => {
+                event.preventDefault();
 
-            dialog.querySelector('.pgp-status').textContent =
-                'Interface test only. No files have been modified.';
-        });
+                if (busy) return;
+
+                const status = dialog.querySelector('.pgp-status');
+                const controls = [...dialog.querySelectorAll(
+                    'input, select, button'
+                )];
+
+                const previousStates = controls.map(c => c.disabled);
+
+                status.classList.remove('error');
+
+                busy = true;
+                controls.forEach(c => c.disabled = true);
+
+                let keyData;
+                let data;
+                let output;
+                let password;
+                let passphrase;
+
+                try {
+                    const keyMode = $('pgp-method').value === 'key';
+                    const armored = $('pgp-armor').checked;
+                    const filename = validateFilename(
+                        $('pgp-output').value
+                    );
+
+                    if (filename === node.basename) {
+                        throw new Error(
+                            'Choose a filename different from the original'
+                        );
+                    }
+
+                    password = $('pgp-password').value;
+                    passphrase = $('pgp-passphrase').value;
+
+                    if (!keyMode) {
+                        if (!password) {
+                            throw new Error('Please enter a password');
+                        }
+
+                        if (!decrypt &&
+                            password !== $('pgp-confirm').value) {
+                            throw new Error('Passwords do not match');
+                        }
+                    } else {
+                        const keyFile = $('pgp-key').files[0];
+
+                        if (!keyFile) {
+                            throw new Error('Please select a PGP key file');
+                        }
+
+                        if (keyFile.size > 1024 * 1024) {
+                            throw new Error('Key file exceeds 1 MiB');
+                        }
+
+                        keyData = new Uint8Array(
+                            await keyFile.arrayBuffer()
+                        );
+
+                        const keyHeader = new TextDecoder().decode(
+                            keyData.slice(0, 100)
+                        );
+
+                        if (keyHeader.trimStart().startsWith(
+                            '-----BEGIN PGP'
+                        )) {
+                            keyData = new TextDecoder().decode(keyData);
+                        }
+
+                        if (!decrypt) {
+                            const key = await readKey(
+                                typeof keyData === 'string'
+                                    ? { armoredKey: keyData }
+                                    : { binaryKey: keyData }
+                            );
+
+                            const fingerprint = key.getFingerprint()
+                                .toUpperCase()
+                                .match(/.{1,4}/g)
+                                .join(' ');
+
+                            if (!window.confirm(
+                                'Verify the recipient fingerprint against ' +
+                                'a trusted copy before continuing: ' +
+                                fingerprint
+                            )) {
+                                status.textContent = 'Encryption cancelled.';
+                                return;
+                            }
+                        }
+                    }
+
+                    status.textContent = 'Reading file from Nextcloud...';
+
+                    data = await readFile(node);
+
+                    status.textContent = decrypt
+                        ? 'Decrypting file in your browser...'
+                        : 'Encrypting file in your browser...';
+
+                    if (decrypt) {
+                        const header = new TextDecoder().decode(
+                            data.slice(0, 100)
+                        );
+
+                        const message = header.trimStart().startsWith(
+                            '-----BEGIN PGP MESSAGE-----'
+                        )
+                            ? new TextDecoder().decode(data)
+                            : data;
+
+                        const result = keyMode
+                            ? await decryptWithPrivateKey(
+                                message, keyData, passphrase
+                            )
+                            : await decryptWithPassword(
+                                message, password
+                            );
+
+                        output = result.data;
+                    } else {
+                        output = keyMode
+                            ? await encryptWithPublicKey(
+                                data, node.basename, keyData, armored
+                            )
+                            : await encryptWithPassword(
+                                data, node.basename, password, armored
+                            );
+                    }
+
+                    if (decrypt && output.byteLength > MAX_FILE_SIZE) {
+                        throw new Error(
+                            'Decrypted file exceeds the 50 MiB limit'
+                        );
+                    }
+
+                    downloadFile(filename, output);
+
+                    status.textContent = decrypt
+                        ? 'Decryption successful. Download requested.'
+                        : 'Encryption successful. Download requested.';
+
+                } catch (error) {
+                    status.classList.add('error');
+                    status.textContent =
+                        error instanceof Error
+                            ? error.message
+                            : 'OpenPGP operation failed';
+                } finally {
+                    password = '';
+                    passphrase = '';
+
+                    $('pgp-password').value = '';
+                    $('pgp-confirm').value = '';
+                    $('pgp-passphrase').value = '';
+                    $('pgp-key').value = '';
+
+                    if (keyData instanceof Uint8Array) keyData.fill(0);
+                    if (data instanceof Uint8Array) data.fill(0);
+                    if (output instanceof Uint8Array) output.fill(0);
+
+                    keyData = null;
+                    data = null;
+                    output = null;
+
+                    busy = false;
+
+                    controls.forEach((c, i) => {
+                        c.disabled = previousStates[i];
+                    });
+                }
+            }
+        );
 
         dialog.addEventListener('close', () => {
             for (const input of dialog.querySelectorAll('input')) {

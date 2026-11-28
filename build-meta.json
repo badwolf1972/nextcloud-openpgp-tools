@@ -1,5 +1,10 @@
 {
   "inputs": {
+    "node_modules/@nextcloud/router/dist/index.mjs": {
+      "bytes": 3950,
+      "imports": [],
+      "format": "esm"
+    },
     "node_modules/semver/internal/debug.js": {
       "bytes": 240,
       "imports": [],
@@ -114,11 +119,6 @@
           "original": "semver/functions/valid.js"
         }
       ],
-      "format": "esm"
-    },
-    "node_modules/@nextcloud/router/dist/index.mjs": {
-      "bytes": 3950,
-      "imports": [],
       "format": "esm"
     },
     "node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js": {
@@ -827,8 +827,13 @@
       "format": "esm"
     },
     "src/transfer.mjs": {
-      "bytes": 4485,
+      "bytes": 4738,
       "imports": [
+        {
+          "path": "node_modules/@nextcloud/router/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/router"
+        },
         {
           "path": "node_modules/@nextcloud/auth/dist/index.mjs",
           "kind": "import-statement",
@@ -842,13 +847,39 @@
       ],
       "format": "esm"
     },
+    "node_modules/openpgp/dist/openpgp.min.mjs": {
+      "bytes": 395333,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/crypto.mjs": {
+      "bytes": 2518,
+      "imports": [
+        {
+          "path": "node_modules/openpgp/dist/openpgp.min.mjs",
+          "kind": "import-statement",
+          "original": "openpgp"
+        }
+      ],
+      "format": "esm"
+    },
     "src/dialog.mjs": {
-      "bytes": 5453,
+      "bytes": 12278,
       "imports": [
         {
           "path": "src/transfer.mjs",
           "kind": "import-statement",
           "original": "./transfer.mjs"
+        },
+        {
+          "path": "src/crypto.mjs",
+          "kind": "import-statement",
+          "original": "./crypto.mjs"
+        },
+        {
+          "path": "node_modules/openpgp/dist/openpgp.min.mjs",
+          "kind": "import-statement",
+          "original": "openpgp"
         }
       ],
       "format": "esm"
@@ -877,58 +908,58 @@
       "entryPoint": "src/main.js",
       "inputs": {
         "node_modules/semver/internal/debug.js": {
-          "bytesInOutput": 202
+          "bytesInOutput": 206
         },
         "node_modules/semver/internal/constants.js": {
-          "bytesInOutput": 586
+          "bytesInOutput": 590
         },
         "node_modules/semver/internal/re.js": {
-          "bytesInOutput": 3408
+          "bytesInOutput": 3432
         },
         "node_modules/semver/internal/parse-options.js": {
-          "bytesInOutput": 134
+          "bytesInOutput": 138
         },
         "node_modules/semver/internal/identifiers.js": {
-          "bytesInOutput": 286
+          "bytesInOutput": 296
         },
         "node_modules/semver/classes/semver.js": {
-          "bytesInOutput": 4331
+          "bytesInOutput": 4367
         },
         "node_modules/semver/functions/major.js": {
-          "bytesInOutput": 87
+          "bytesInOutput": 89
         },
         "node_modules/semver/functions/parse.js": {
-          "bytesInOutput": 163
+          "bytesInOutput": 165
         },
         "node_modules/semver/functions/valid.js": {
-          "bytesInOutput": 110
-        },
-        "node_modules/@nextcloud/event-bus/dist/index.mjs": {
-          "bytesInOutput": 1366
+          "bytesInOutput": 111
         },
         "node_modules/@nextcloud/router/dist/index.mjs": {
-          "bytesInOutput": 0
+          "bytesInOutput": 325
+        },
+        "node_modules/@nextcloud/event-bus/dist/index.mjs": {
+          "bytesInOutput": 1381
         },
         "node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js": {
-          "bytesInOutput": 559
+          "bytesInOutput": 560
         },
         "node_modules/@nextcloud/browser-storage/dist/StorageBuilder.js": {
-          "bytesInOutput": 290
+          "bytesInOutput": 292
         },
         "node_modules/@nextcloud/browser-storage/dist/index.js": {
-          "bytesInOutput": 31
+          "bytesInOutput": 32
         },
         "node_modules/@nextcloud/auth/dist/index.mjs": {
-          "bytesInOutput": 695
+          "bytesInOutput": 856
         },
         "node_modules/@nextcloud/files/dist/permissions.mjs": {
-          "bytesInOutput": 88
+          "bytesInOutput": 89
         },
         "node_modules/@nextcloud/files/dist/globalScope.mjs": {
-          "bytesInOutput": 95
+          "bytesInOutput": 96
         },
         "node_modules/@nextcloud/logger/dist/index.mjs": {
-          "bytesInOutput": 1952
+          "bytesInOutput": 1978
         },
         "node_modules/@nextcloud/files/dist/utils/logger.mjs": {
           "bytesInOutput": 60
@@ -937,22 +968,28 @@
           "bytesInOutput": 89
         },
         "node_modules/@nextcloud/files/dist/ui/registry.mjs": {
-          "bytesInOutput": 76
+          "bytesInOutput": 80
         },
         "node_modules/@nextcloud/files/dist/ui/actions/fileAction.mjs": {
-          "bytesInOutput": 1816
+          "bytesInOutput": 1820
         },
         "src/transfer.mjs": {
-          "bytesInOutput": 88
+          "bytesInOutput": 1838
+        },
+        "node_modules/openpgp/dist/openpgp.min.mjs": {
+          "bytesInOutput": 372914
+        },
+        "src/crypto.mjs": {
+          "bytesInOutput": 1116
         },
         "src/dialog.mjs": {
-          "bytesInOutput": 4353
+          "bytesInOutput": 6444
         },
         "src/main.js": {
-          "bytesInOutput": 1131
+          "bytesInOutput": 1135
         }
       },
-      "bytes": 23121
+      "bytes": 402050
     }
   }
 }

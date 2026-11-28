@@ -1,3 +1,4 @@
+import { generateRemoteUrl } from '@nextcloud/router';
 import { getRequestToken, getCurrentUser } from '@nextcloud/auth';
 import { Permission } from '@nextcloud/files';
 
@@ -23,12 +24,20 @@ function validateDavUrl(source) {
         throw new Error('Invalid or insecure file URL');
     }
 
-    const root = '/remote.php/dav/files/' +
-        encodeURIComponent(user.uid);
+    const root = new URL(
+        generateRemoteUrl('dav'),
+        window.location.origin
+    );
+
+    const prefix = root.pathname.replace(/\/$/, '') +
+        '/files/' + encodeURIComponent(user.uid);
 
     if (
-        !url.pathname.endsWith(root) &&
-        !url.pathname.includes(root + '/')
+        root.origin !== window.location.origin ||
+        (
+            url.pathname !== prefix &&
+            !url.pathname.startsWith(prefix + '/')
+        )
     ) {
         throw new Error('Unsupported WebDAV location');
     }
