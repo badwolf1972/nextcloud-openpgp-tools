@@ -1,5 +1,25 @@
 import * as openpgp from 'openpgp';
 
+const MAX_PLAINTEXT_SIZE = 50 * 1024 * 1024;
+
+function validateDecryptedResult(result) {
+    if (!(result.data instanceof Uint8Array)) {
+        throw new Error('Unexpected decrypted data format');
+    }
+
+    if (result.data.byteLength > MAX_PLAINTEXT_SIZE) {
+        result.data.fill(0);
+        throw new Error(
+            'Decrypted file exceeds the 50 MiB limit'
+        );
+    }
+
+    return {
+        data: result.data,
+        filename: result.filename,
+    };
+}
+
 const decryptConfig = {
     allowUnauthenticatedMessages: false,
     allowUnauthenticatedStream: false,
@@ -70,10 +90,7 @@ export async function decryptWithPassword(data, password) {
         format: 'binary', config: decryptConfig
     });
 
-    return {
-        data: result.data,
-        filename: result.filename,
-    };
+    return validateDecryptedResult(result);
 }
 
 export async function decryptWithPrivateKey(
@@ -100,8 +117,5 @@ export async function decryptWithPrivateKey(
         format: 'binary', config: decryptConfig
     });
 
-    return {
-        data: result.data,
-        filename: result.filename,
-    };
+    return validateDecryptedResult(result);
 }
