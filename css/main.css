@@ -11,8 +11,17 @@
     box-shadow: 0 12px 48px rgba(0, 0, 0, 0.35);
 }
 
-.openpgp-dialog::backdrop {
+.openpgp-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: rgba(0, 0, 0, 0.55);
+    padding: 16px;
+    box-sizing: border-box;
+    overscroll-behavior: contain;
 }
 
 .openpgp-dialog h2 {
@@ -87,10 +96,9 @@
 }
 
 /* Dialogue positioning and spacing */
-dialog.openpgp-dialog {
-    position: fixed;
-    inset: 0;
-    margin: auto;
+.openpgp-overlay > .openpgp-dialog {
+    position: relative;
+    margin: 0;
     width: min(520px, calc(100vw - 32px));
     height: fit-content;
     max-height: calc(100dvh - 48px);

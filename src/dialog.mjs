@@ -23,12 +23,23 @@ import {
 
 export function showOpenPGPDialog(node, folder, decrypt = false) {
     return new Promise(resolve => {
-        const dialog = document.createElement('dialog');
+        const previousFocus = document.activeElement;
+        const overlay = document.createElement('div');
+        overlay.className = 'openpgp-overlay';
+
+        const dialog = document.createElement('div');
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+        dialog.setAttribute('aria-labelledby', 'pgp-dialog-title');
+        dialog.tabIndex = -1;
+
+        const background = new Map();
+        let closed = false;
         dialog.className = 'openpgp-dialog';
 
         dialog.innerHTML = `
             <form autocomplete="off" data-bwignore="true">
-                <h2></h2>
+                <h2 id="pgp-dialog-title"></h2>
                 <div class="pgp-file"></div>
 
                 <div class="pgp-field">
@@ -136,9 +147,40 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
 
         let busy = false;
 
-        dialog.addEventListener('cancel', event => {
-            if (busy) event.preventDefault();
-        });
+        function handleKeyboard(event) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                if (!busy) closeDialog();
+                return;
+            }
+
+            if (event.key !== 'Tab') return;
+
+            const focusable = [...dialog.querySelectorAll(
+                'input, select, button, [tabindex="0"]'
+            )].filter(element =>
+                !element.disabled &&
+                element.getClientRects().length > 0
+            );
+
+            if (!focusable.length) {
+                event.preventDefault();
+                dialog.focus();
+                return;
+            }
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const active = document.activeElement;
+
+            if (!focusable.includes(active) ||
+                (event.shiftKey && active === first) ||
+                (!event.shiftKey && active === last)) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        }
 
         function updateMethod() {
             const keyMode = $('pgp-method').value === 'key';
@@ -165,7 +207,7 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
         $('pgp-method').addEventListener('change', updateMethod);
         $('pgp-armor').addEventListener('change', updateFilename);
 
-        $('pgp-cancel').addEventListener('click', () => dialog.close());
+        $('pgp-cancel').addEventListener('click', () => closeDialog());
 
         dialog.querySelector('form').addEventListener(
             'submit', async event => {
@@ -373,7 +415,7 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
                     });
 
                     if (completed) {
-                        dialog.close();
+                        closeDialog();
 
                         try {
                             if (refreshWarning) {
@@ -405,19 +447,48 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
             }
         );
 
-        dialog.addEventListener('close', () => {
+        function closeDialog() {
+            if (closed || busy) return;
+            closed = true;
+
+            document.removeEventListener(
+                'keydown', handleKeyboard, true
+            );
+
             for (const input of dialog.querySelectorAll('input')) {
                 input.value = '';
             }
 
-            dialog.remove();
+            overlay.remove();
+
+            for (const [element, state] of background) {
+                element.inert = state;
+            }
+
+            if (previousFocus?.isConnected) {
+                previousFocus.focus();
+            }
+
             resolve(null);
-        }, { once: true });
+        }
 
         updateMethod();
         updateFilename();
 
-        document.body.appendChild(dialog);
-        dialog.showModal();
+        overlay.appendChild(dialog);
+
+        for (const element of document.body.children) {
+            if (element instanceof HTMLElement) {
+                background.set(element, element.inert);
+                element.inert = true;
+            }
+        }
+
+        document.body.appendChild(overlay);
+        document.addEventListener(
+            'keydown', handleKeyboard, true
+        );
+
+        $('pgp-method').focus();
     });
 }
