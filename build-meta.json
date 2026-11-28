@@ -1,0 +1,917 @@
+{
+  "inputs": {
+    "node_modules/@nextcloud/files/dist/permissions.mjs": {
+      "bytes": 573,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/utils/objectValidation.mjs": {
+      "bytes": 601,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/navigation/column.mjs": {
+      "bytes": 1111,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/objectValidation.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/objectValidation.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/globalScope.mjs": {
+      "bytes": 187,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/semver/internal/debug.js": {
+      "bytes": 240,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/semver/internal/constants.js": {
+      "bytes": 1269,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/semver/internal/re.js": {
+      "bytes": 8139,
+      "imports": [
+        {
+          "path": "node_modules/semver/internal/constants.js",
+          "kind": "require-call",
+          "original": "./constants"
+        },
+        {
+          "path": "node_modules/semver/internal/debug.js",
+          "kind": "require-call",
+          "original": "./debug"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/semver/internal/parse-options.js": {
+      "bytes": 338,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/semver/internal/identifiers.js": {
+      "bytes": 525,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/semver/classes/semver.js": {
+      "bytes": 9891,
+      "imports": [
+        {
+          "path": "node_modules/semver/internal/debug.js",
+          "kind": "require-call",
+          "original": "../internal/debug"
+        },
+        {
+          "path": "node_modules/semver/internal/constants.js",
+          "kind": "require-call",
+          "original": "../internal/constants"
+        },
+        {
+          "path": "node_modules/semver/internal/re.js",
+          "kind": "require-call",
+          "original": "../internal/re"
+        },
+        {
+          "path": "node_modules/semver/internal/parse-options.js",
+          "kind": "require-call",
+          "original": "../internal/parse-options"
+        },
+        {
+          "path": "node_modules/semver/internal/identifiers.js",
+          "kind": "require-call",
+          "original": "../internal/identifiers"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/semver/functions/major.js": {
+      "bytes": 136,
+      "imports": [
+        {
+          "path": "node_modules/semver/classes/semver.js",
+          "kind": "require-call",
+          "original": "../classes/semver"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/semver/functions/parse.js": {
+      "bytes": 331,
+      "imports": [
+        {
+          "path": "node_modules/semver/classes/semver.js",
+          "kind": "require-call",
+          "original": "../classes/semver"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/semver/functions/valid.js": {
+      "bytes": 176,
+      "imports": [
+        {
+          "path": "node_modules/semver/functions/parse.js",
+          "kind": "require-call",
+          "original": "./parse"
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@nextcloud/event-bus/dist/index.mjs": {
+      "bytes": 2837,
+      "imports": [
+        {
+          "path": "node_modules/semver/functions/major.js",
+          "kind": "import-statement",
+          "original": "semver/functions/major.js"
+        },
+        {
+          "path": "node_modules/semver/functions/valid.js",
+          "kind": "import-statement",
+          "original": "semver/functions/valid.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/router/dist/index.mjs": {
+      "bytes": 3950,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js": {
+      "bytes": 1000,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/browser-storage/dist/StorageBuilder.js": {
+      "bytes": 677,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js",
+          "kind": "import-statement",
+          "original": "./ScopedStorage.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/browser-storage/dist/index.js": {
+      "bytes": 1174,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js",
+          "kind": "import-statement",
+          "original": "./ScopedStorage.js"
+        },
+        {
+          "path": "node_modules/@nextcloud/browser-storage/dist/StorageBuilder.js",
+          "kind": "import-statement",
+          "original": "./StorageBuilder.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/auth/dist/index.mjs": {
+      "bytes": 4397,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/event-bus/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/event-bus"
+        },
+        {
+          "path": "node_modules/@nextcloud/router/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/router"
+        },
+        {
+          "path": "node_modules/@nextcloud/browser-storage/dist/index.js",
+          "kind": "import-statement",
+          "original": "@nextcloud/browser-storage"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/logger/dist/index.mjs": {
+      "bytes": 4479,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/auth/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/auth"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/utils/logger.mjs": {
+      "bytes": 205,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/logger/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/logger"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/typescript-event-target/dist/index.mjs": {
+      "bytes": 119,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/registry.mjs": {
+      "bytes": 428,
+      "imports": [
+        {
+          "path": "node_modules/typescript-event-target/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "typescript-event-target"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../globalScope.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/actions/fileAction.mjs": {
+      "bytes": 2951,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/logger.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/logger.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/registry.mjs",
+          "kind": "import-statement",
+          "original": "../registry.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/node/fileType.mjs": {
+      "bytes": 133,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/paths/dist/index.mjs": {
+      "bytes": 2606,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/node/nodeData.mjs": {
+      "bytes": 3834,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/paths/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/paths"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/permissions.mjs",
+          "kind": "import-statement",
+          "original": "../permissions.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/node/node.mjs": {
+      "bytes": 9015,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/paths/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/paths"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/permissions.mjs",
+          "kind": "import-statement",
+          "original": "../permissions.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/nodeData.mjs",
+          "kind": "import-statement",
+          "original": "./nodeData.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/node/file.mjs": {
+      "bytes": 276,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/fileType.mjs",
+          "kind": "import-statement",
+          "original": "./fileType.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/node.mjs",
+          "kind": "import-statement",
+          "original": "./node.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/filters/listFilters.mjs": {
+      "bytes": 705,
+      "imports": [
+        {
+          "path": "node_modules/typescript-event-target/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "typescript-event-target"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/dompurify/dist/purify.es.mjs": {
+      "bytes": 87229,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/escape-html/index.js": {
+      "bytes": 1362,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/@nextcloud/l10n/dist/chunks/translation-DoG5ZELJ.mjs": {
+      "bytes": 10531,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/router/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/router"
+        },
+        {
+          "path": "node_modules/dompurify/dist/purify.es.mjs",
+          "kind": "import-statement",
+          "original": "dompurify"
+        },
+        {
+          "path": "node_modules/escape-html/index.js",
+          "kind": "import-statement",
+          "original": "escape-html"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/l10n/dist/index.mjs": {
+      "bytes": 6701,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/l10n/dist/chunks/translation-DoG5ZELJ.mjs",
+          "kind": "import-statement",
+          "original": "./chunks/translation-DoG5ZELJ.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/l10n/dist/chunks/translation-DoG5ZELJ.mjs",
+          "kind": "import-statement",
+          "original": "./chunks/translation-DoG5ZELJ.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/utils/sorting.mjs": {
+      "bytes": 945,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/l10n/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/l10n"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/utils/fileSorting.mjs": {
+      "bytes": 2347,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/fileType.mjs",
+          "kind": "import-statement",
+          "original": "../node/fileType.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/sorting.mjs",
+          "kind": "import-statement",
+          "original": "./sorting.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/node/folder.mjs": {
+      "bytes": 432,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/fileType.mjs",
+          "kind": "import-statement",
+          "original": "./fileType.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/node.mjs",
+          "kind": "import-statement",
+          "original": "./node.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/initial-state/dist/index.js": {
+      "bytes": 1308,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/capabilities/dist/index.mjs": {
+      "bytes": 427,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/initial-state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@nextcloud/initial-state"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/utils/filename-validation.mjs": {
+      "bytes": 2510,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/capabilities/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/capabilities"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/sax/lib/sax.js": {
+      "bytes": 50818,
+      "imports": [
+        {
+          "path": "stream",
+          "kind": "require-call",
+          "external": true
+        }
+      ],
+      "format": "cjs"
+    },
+    "node_modules/@file-type/xml/lib/index.js": {
+      "bytes": 5434,
+      "imports": [
+        {
+          "path": "node_modules/sax/lib/sax.js",
+          "kind": "import-statement",
+          "original": "sax"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/is-svg/index.js": {
+      "bytes": 768,
+      "imports": [
+        {
+          "path": "node_modules/@file-type/xml/lib/index.js",
+          "kind": "import-statement",
+          "original": "@file-type/xml"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/navigation/view.mjs": {
+      "bytes": 3042,
+      "imports": [
+        {
+          "path": "node_modules/is-svg/index.js",
+          "kind": "import-statement",
+          "original": "is-svg"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/objectValidation.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/objectValidation.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/navigation/column.mjs",
+          "kind": "import-statement",
+          "original": "./column.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/navigation/navigation.mjs": {
+      "bytes": 2110,
+      "imports": [
+        {
+          "path": "node_modules/typescript-event-target/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "typescript-event-target"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/navigation/view.mjs",
+          "kind": "import-statement",
+          "original": "./view.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/newMenu/NewMenu.mjs": {
+      "bytes": 2278,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/logger.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/logger.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/newMenu/functions.mjs": {
+      "bytes": 966,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/newMenu/NewMenu.mjs",
+          "kind": "import-statement",
+          "original": "./NewMenu.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/utils/fileSize.mjs": {
+      "bytes": 1820,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/l10n/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/l10n"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/actions/fileListAction.mjs": {
+      "bytes": 1601,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/logger.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/logger.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/registry.mjs",
+          "kind": "import-statement",
+          "original": "../registry.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/filters/functions.mjs": {
+      "bytes": 1234,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/registry.mjs",
+          "kind": "import-statement",
+          "original": "../registry.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/headers/listHeaders.mjs": {
+      "bytes": 1463,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/logger.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/logger.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/registry.mjs",
+          "kind": "import-statement",
+          "original": "../registry.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/sidebar/SidebarAction.mjs": {
+      "bytes": 1732,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/logger.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/logger.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/sidebar/SidebarTab.mjs": {
+      "bytes": 1960,
+      "imports": [
+        {
+          "path": "node_modules/is-svg/index.js",
+          "kind": "import-statement",
+          "original": "is-svg"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/logger.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/logger.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/sidebar/Sidebar.mjs": {
+      "bytes": 1379,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/logger.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/logger.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/sidebar/SidebarAction.mjs",
+          "kind": "import-statement",
+          "original": "./SidebarAction.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/sidebar/SidebarTab.mjs",
+          "kind": "import-statement",
+          "original": "./SidebarTab.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/utils/filename.mjs": {
+      "bytes": 522,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/paths/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/paths"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/index.mjs": {
+      "bytes": 2654,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/permissions.mjs",
+          "kind": "import-statement",
+          "original": "./permissions.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/navigation/column.mjs",
+          "kind": "import-statement",
+          "original": "./ui/navigation/column.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/actions/fileAction.mjs",
+          "kind": "import-statement",
+          "original": "./ui/actions/fileAction.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/file.mjs",
+          "kind": "import-statement",
+          "original": "./node/file.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/filters/listFilters.mjs",
+          "kind": "import-statement",
+          "original": "./ui/filters/listFilters.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/fileType.mjs",
+          "kind": "import-statement",
+          "original": "./node/fileType.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/fileSorting.mjs",
+          "kind": "import-statement",
+          "original": "./utils/fileSorting.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/folder.mjs",
+          "kind": "import-statement",
+          "original": "./node/folder.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/filename-validation.mjs",
+          "kind": "import-statement",
+          "original": "./utils/filename-validation.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/navigation/navigation.mjs",
+          "kind": "import-statement",
+          "original": "./ui/navigation/navigation.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/newMenu/NewMenu.mjs",
+          "kind": "import-statement",
+          "original": "./ui/newMenu/NewMenu.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/node.mjs",
+          "kind": "import-statement",
+          "original": "./node/node.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/nodeData.mjs",
+          "kind": "import-statement",
+          "original": "./node/nodeData.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/navigation/view.mjs",
+          "kind": "import-statement",
+          "original": "./ui/navigation/view.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/newMenu/functions.mjs",
+          "kind": "import-statement",
+          "original": "./ui/newMenu/functions.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/fileSize.mjs",
+          "kind": "import-statement",
+          "original": "./utils/fileSize.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/actions/fileListAction.mjs",
+          "kind": "import-statement",
+          "original": "./ui/actions/fileListAction.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/filters/functions.mjs",
+          "kind": "import-statement",
+          "original": "./ui/filters/functions.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/headers/listHeaders.mjs",
+          "kind": "import-statement",
+          "original": "./ui/headers/listHeaders.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/registry.mjs",
+          "kind": "import-statement",
+          "original": "./ui/registry.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/sidebar/Sidebar.mjs",
+          "kind": "import-statement",
+          "original": "./ui/sidebar/Sidebar.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/sidebar/SidebarAction.mjs",
+          "kind": "import-statement",
+          "original": "./ui/sidebar/SidebarAction.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/ui/sidebar/SidebarTab.mjs",
+          "kind": "import-statement",
+          "original": "./ui/sidebar/SidebarTab.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/filename.mjs",
+          "kind": "import-statement",
+          "original": "./utils/filename.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/sorting.mjs",
+          "kind": "import-statement",
+          "original": "./utils/sorting.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/main.js": {
+      "bytes": 1614,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/files"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "js/main.js": {
+      "imports": [],
+      "exports": [],
+      "entryPoint": "src/main.js",
+      "inputs": {
+        "node_modules/semver/internal/debug.js": {
+          "bytesInOutput": 202
+        },
+        "node_modules/semver/internal/constants.js": {
+          "bytesInOutput": 586
+        },
+        "node_modules/semver/internal/re.js": {
+          "bytesInOutput": 3408
+        },
+        "node_modules/semver/internal/parse-options.js": {
+          "bytesInOutput": 134
+        },
+        "node_modules/semver/internal/identifiers.js": {
+          "bytesInOutput": 286
+        },
+        "node_modules/semver/classes/semver.js": {
+          "bytesInOutput": 4331
+        },
+        "node_modules/semver/functions/major.js": {
+          "bytesInOutput": 84
+        },
+        "node_modules/semver/functions/parse.js": {
+          "bytesInOutput": 157
+        },
+        "node_modules/semver/functions/valid.js": {
+          "bytesInOutput": 109
+        },
+        "node_modules/@nextcloud/files/dist/globalScope.mjs": {
+          "bytesInOutput": 95
+        },
+        "node_modules/@nextcloud/event-bus/dist/index.mjs": {
+          "bytesInOutput": 1365
+        },
+        "node_modules/@nextcloud/router/dist/index.mjs": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js": {
+          "bytesInOutput": 559
+        },
+        "node_modules/@nextcloud/browser-storage/dist/StorageBuilder.js": {
+          "bytesInOutput": 290
+        },
+        "node_modules/@nextcloud/browser-storage/dist/index.js": {
+          "bytesInOutput": 31
+        },
+        "node_modules/@nextcloud/auth/dist/index.mjs": {
+          "bytesInOutput": 696
+        },
+        "node_modules/@nextcloud/logger/dist/index.mjs": {
+          "bytesInOutput": 1953
+        },
+        "node_modules/@nextcloud/files/dist/utils/logger.mjs": {
+          "bytesInOutput": 60
+        },
+        "node_modules/typescript-event-target/dist/index.mjs": {
+          "bytesInOutput": 89
+        },
+        "node_modules/@nextcloud/files/dist/ui/registry.mjs": {
+          "bytesInOutput": 76
+        },
+        "node_modules/@nextcloud/files/dist/ui/actions/fileAction.mjs": {
+          "bytesInOutput": 1816
+        },
+        "src/main.js": {
+          "bytesInOutput": 1199
+        }
+      },
+      "bytes": 18651
+    }
+  }
+}

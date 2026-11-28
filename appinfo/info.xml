@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>openpgp_tools</id>
+    <name>OpenPGP Tools</name>
+    <summary>OpenPGP file encryption and decryption</summary>
+    <description>Encrypt and decrypt files using OpenPGP keys or passwords directly within the Nextcloud web interface.</description>
+    <version>0.1.0</version>
+    <licence>agpl</licence>
+    <author>OO3DMODELS</author>
+    <namespace>OpenPGPTools</namespace>
+    <category>security</category>
+    <dependencies>
+        <nextcloud min-version="35" max-version="35"/>
+    </dependencies>
+</info>
