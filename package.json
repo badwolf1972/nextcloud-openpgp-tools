@@ -12,6 +12,8 @@
   "dependencies": {
     "@nextcloud/auth": "2.6.0",
     "@nextcloud/axios": "2.5.2",
+    "@nextcloud/dialogs": "8.0.0",
+    "@nextcloud/event-bus": "3.3.3",
     "@nextcloud/files": "4.1.1",
     "@nextcloud/router": "3.1.0",
     "openpgp": "6.3.3"

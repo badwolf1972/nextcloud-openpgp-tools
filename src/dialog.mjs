@@ -1,6 +1,8 @@
 import {
     readFile,
     downloadFile,
+    saveFile,
+    canSaveToFolder,
     validateFilename,
     MAX_FILE_SIZE,
 } from './transfer.mjs';
@@ -103,9 +105,29 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
         dialog.querySelector('label[for="pgp-key"]').textContent =
             decrypt ? 'Private PGP key' : 'Recipient public PGP key';
 
-        // Download-only during initial browser testing.
-        $('pgp-destination').options[0].disabled = true;
-        $('pgp-destination').value = 'download';
+        const allowSave = canSaveToFolder(folder);
+
+        $('pgp-destination').options[0].disabled = !allowSave;
+        $('pgp-destination').value =
+            decrypt || !allowSave ? 'download' : 'save';
+
+        function updateNotice() {
+            const notice = dialog.querySelector('.pgp-notice');
+
+            notice.textContent =
+                'Cryptographic processing takes place in your browser. ' +
+                'Your original file will be preserved.';
+
+            if (decrypt && $('pgp-destination').value === 'save') {
+                notice.textContent +=
+                    ' Warning: decrypted plaintext will be stored in ' +
+                    'Nextcloud and may be accessible to other users ' +
+                    'with access to this folder.';
+            }
+        }
+
+        $('pgp-destination').addEventListener('change', updateNotice);
+        updateNotice();
 
         let busy = false;
 
@@ -281,11 +303,21 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
                         );
                     }
 
-                    downloadFile(filename, output);
+                    if ($('pgp-destination').value === 'save') {
+                        status.textContent = 'Saving file to Nextcloud...';
 
-                    status.textContent = decrypt
-                        ? 'Decryption successful. Download requested.'
-                        : 'Encryption successful. Download requested.';
+                        await saveFile(folder, filename, output);
+
+                        status.textContent =
+                            'File saved successfully: ' + filename +
+                            '. Close this window and refresh the file list.';
+                    } else {
+                        downloadFile(filename, output);
+
+                        status.textContent = decrypt
+                            ? 'Decryption successful. Download requested.'
+                            : 'Encryption successful. Download requested.';
+                    }
 
                 } catch (error) {
                     status.classList.add('error');

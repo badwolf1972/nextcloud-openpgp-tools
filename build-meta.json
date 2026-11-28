@@ -864,7 +864,7 @@
       "format": "esm"
     },
     "src/dialog.mjs": {
-      "bytes": 12278,
+      "bytes": 13515,
       "imports": [
         {
           "path": "src/transfer.mjs",
@@ -974,7 +974,7 @@
           "bytesInOutput": 1820
         },
         "src/transfer.mjs": {
-          "bytesInOutput": 1838
+          "bytesInOutput": 2423
         },
         "node_modules/openpgp/dist/openpgp.min.mjs": {
           "bytesInOutput": 372914
@@ -983,13 +983,13 @@
           "bytesInOutput": 1116
         },
         "src/dialog.mjs": {
-          "bytesInOutput": 6444
+          "bytesInOutput": 7056
         },
         "src/main.js": {
           "bytesInOutput": 1135
         }
       },
-      "bytes": 402050
+      "bytes": 403247
     }
   }
 }
