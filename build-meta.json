@@ -826,8 +826,138 @@
       ],
       "format": "esm"
     },
+    "node_modules/@nextcloud/files/node_modules/@nextcloud/router/dist/index.mjs": {
+      "bytes": 4802,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/sharing/dist/public.js": {
+      "bytes": 798,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/initial-state/dist/index.js",
+          "kind": "import-statement",
+          "original": "@nextcloud/initial-state"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/webdav/dist/web/index.js": {
+      "bytes": 154083,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/dav/davPermissions.mjs": {
+      "bytes": 861,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/permissions.mjs",
+          "kind": "import-statement",
+          "original": "../permissions.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/dav/davProperties.mjs": {
+      "bytes": 4473,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/auth/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/auth"
+        },
+        {
+          "path": "node_modules/@nextcloud/capabilities/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/capabilities"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/globalScope.mjs",
+          "kind": "import-statement",
+          "original": "../globalScope.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/logger.mjs",
+          "kind": "import-statement",
+          "original": "../utils/logger.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/dav/dav.mjs": {
+      "bytes": 4057,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/auth/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/auth"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/node_modules/@nextcloud/router/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/router"
+        },
+        {
+          "path": "node_modules/@nextcloud/sharing/dist/public.js",
+          "kind": "import-statement",
+          "original": "@nextcloud/sharing/public"
+        },
+        {
+          "path": "node_modules/webdav/dist/web/index.js",
+          "kind": "import-statement",
+          "original": "webdav"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/dav/davPermissions.mjs",
+          "kind": "import-statement",
+          "original": "./davPermissions.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/dav/davProperties.mjs",
+          "kind": "import-statement",
+          "original": "./davProperties.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/nodeData.mjs",
+          "kind": "import-statement",
+          "original": "../node/nodeData.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/file.mjs",
+          "kind": "import-statement",
+          "original": "../node/file.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/node/folder.mjs",
+          "kind": "import-statement",
+          "original": "../node/folder.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/dav.mjs": {
+      "bytes": 755,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/dav/dav.mjs",
+          "kind": "import-statement",
+          "original": "./dav/dav.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/dav/davPermissions.mjs",
+          "kind": "import-statement",
+          "original": "./dav/davPermissions.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/dav/davProperties.mjs",
+          "kind": "import-statement",
+          "original": "./dav/davProperties.mjs"
+        }
+      ],
+      "format": "esm"
+    },
     "src/transfer.mjs": {
-      "bytes": 4738,
+      "bytes": 8133,
       "imports": [
         {
           "path": "node_modules/@nextcloud/router/dist/index.mjs",
@@ -843,6 +973,16 @@
           "path": "node_modules/@nextcloud/files/dist/index.mjs",
           "kind": "import-statement",
           "original": "@nextcloud/files"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/dav.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/files/dav"
+        },
+        {
+          "path": "node_modules/@nextcloud/event-bus/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/event-bus"
         }
       ],
       "format": "esm"
@@ -863,8 +1003,506 @@
       ],
       "format": "esm"
     },
+    "node_modules/@nextcloud/dialogs/dist/assets/toast.css": {
+      "bytes": 2240,
+      "imports": []
+    },
+    "node_modules/@vue/shared/dist/shared.esm-bundler.js": {
+      "bytes": 25017,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": {
+      "bytes": 55813,
+      "imports": [
+        {
+          "path": "node_modules/@vue/shared/dist/shared.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/shared"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": {
+      "bytes": 288183,
+      "imports": [
+        {
+          "path": "node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/reactivity"
+        },
+        {
+          "path": "node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/reactivity"
+        },
+        {
+          "path": "node_modules/@vue/shared/dist/shared.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/shared"
+        },
+        {
+          "path": "node_modules/@vue/shared/dist/shared.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/shared"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": {
+      "bytes": 68694,
+      "imports": [
+        {
+          "path": "node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/runtime-core"
+        },
+        {
+          "path": "node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/runtime-core"
+        },
+        {
+          "path": "node_modules/@vue/shared/dist/shared.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/shared"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/vue/dist/vue.runtime.esm-bundler.js": {
+      "bytes": 580,
+      "imports": [
+        {
+          "path": "node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/runtime-dom"
+        },
+        {
+          "path": "node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "@vue/runtime-dom"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/l10n/dist/gettext.mjs": {
+      "bytes": 3322,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/l10n/dist/chunks/translation-DoG5ZELJ.mjs",
+          "kind": "import-statement",
+          "original": "./chunks/translation-DoG5ZELJ.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@mdi/js/mdi.js": {
+      "bytes": 2830582,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/assets/NcButton.css": {
+      "bytes": 7480,
+      "imports": []
+    },
+    "node_modules/nostics/dist/index.mjs": {
+      "bytes": 6729,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js": {
+      "bytes": 26616,
+      "imports": [
+        {
+          "path": "node_modules/nostics/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "nostics"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/vue-router/dist/RouterLink-TyasWdjU.js": {
+      "bytes": 17615,
+      "imports": [
+        {
+          "path": "node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js",
+          "kind": "import-statement",
+          "original": "./injectionSymbols-CGHHjbrE.js"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@vue/devtools-shared/dist/index.js": {
+      "bytes": 9970,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/perfect-debounce/dist/index.mjs": {
+      "bytes": 2436,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/hookable/dist/index.mjs": {
+      "bytes": 8302,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/birpc/dist/index.mjs": {
+      "bytes": 8533,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@vue/devtools-kit/dist/index.js": {
+      "bytes": 174065,
+      "imports": [
+        {
+          "path": "node_modules/@vue/devtools-shared/dist/index.js",
+          "kind": "import-statement",
+          "original": "@vue/devtools-shared"
+        },
+        {
+          "path": "node_modules/perfect-debounce/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "perfect-debounce"
+        },
+        {
+          "path": "node_modules/hookable/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "hookable"
+        },
+        {
+          "path": "node_modules/birpc/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "birpc"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@vue/devtools-api/dist/index.js": {
+      "bytes": 356,
+      "imports": [
+        {
+          "path": "node_modules/@vue/devtools-kit/dist/index.js",
+          "kind": "import-statement",
+          "original": "@vue/devtools-kit"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/vue-router/dist/devtools-BMoSDrUg.js": {
+      "bytes": 27568,
+      "imports": [
+        {
+          "path": "node_modules/vue-router/dist/RouterLink-TyasWdjU.js",
+          "kind": "import-statement",
+          "original": "./RouterLink-TyasWdjU.js"
+        },
+        {
+          "path": "node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js",
+          "kind": "import-statement",
+          "original": "./injectionSymbols-CGHHjbrE.js"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        },
+        {
+          "path": "node_modules/@vue/devtools-api/dist/index.js",
+          "kind": "import-statement",
+          "original": "@vue/devtools-api"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/vue-router/dist/RouterView-CtWCmpOu.js": {
+      "bytes": 6089,
+      "imports": [
+        {
+          "path": "node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js",
+          "kind": "import-statement",
+          "original": "./injectionSymbols-CGHHjbrE.js"
+        },
+        {
+          "path": "node_modules/vue-router/dist/RouterLink-TyasWdjU.js",
+          "kind": "import-statement",
+          "original": "./RouterLink-TyasWdjU.js"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/vue-router/dist/useApi-A8c8Zi5P.js": {
+      "bytes": 628,
+      "imports": [
+        {
+          "path": "node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js",
+          "kind": "import-statement",
+          "original": "./injectionSymbols-CGHHjbrE.js"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/vue-router/dist/vue-router.js": {
+      "bytes": 51409,
+      "imports": [
+        {
+          "path": "node_modules/vue-router/dist/devtools-BMoSDrUg.js",
+          "kind": "import-statement",
+          "original": "./devtools-BMoSDrUg.js"
+        },
+        {
+          "path": "node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js",
+          "kind": "import-statement",
+          "original": "./injectionSymbols-CGHHjbrE.js"
+        },
+        {
+          "path": "node_modules/vue-router/dist/RouterLink-TyasWdjU.js",
+          "kind": "import-statement",
+          "original": "./RouterLink-TyasWdjU.js"
+        },
+        {
+          "path": "node_modules/vue-router/dist/RouterView-CtWCmpOu.js",
+          "kind": "import-statement",
+          "original": "./RouterView-CtWCmpOu.js"
+        },
+        {
+          "path": "node_modules/vue-router/dist/useApi-A8c8Zi5P.js",
+          "kind": "import-statement",
+          "original": "./useApi-A8c8Zi5P.js"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/chunks/legacy.mjs": {
+      "bytes": 315,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/chunks/useNcFormBox.mjs": {
+      "bytes": 347,
+      "imports": [
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/chunks/_plugin-vue_export-helper.mjs": {
+      "bytes": 246,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/chunks/NcButton.mjs": {
+      "bytes": 4665,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/vue/dist/assets/NcButton.css",
+          "kind": "import-statement",
+          "original": "../assets/NcButton.css"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        },
+        {
+          "path": "node_modules/vue-router/dist/vue-router.js",
+          "kind": "import-statement",
+          "original": "vue-router"
+        },
+        {
+          "path": "node_modules/@nextcloud/vue/dist/chunks/legacy.mjs",
+          "kind": "import-statement",
+          "original": "./legacy.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/vue/dist/chunks/useNcFormBox.mjs",
+          "kind": "import-statement",
+          "original": "./useNcFormBox.mjs"
+        },
+        {
+          "path": "node_modules/@nextcloud/vue/dist/chunks/_plugin-vue_export-helper.mjs",
+          "kind": "import-statement",
+          "original": "./_plugin-vue_export-helper.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/components/NcButton/index.mjs": {
+      "bytes": 109,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/vue/dist/chunks/NcButton.mjs",
+          "kind": "import-statement",
+          "original": "../../chunks/NcButton.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/assets/NcIconSvgWrapper.css": {
+      "bytes": 1144,
+      "imports": []
+    },
+    "node_modules/@nextcloud/vue/dist/chunks/NcIconSvgWrapper.mjs": {
+      "bytes": 2397,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/vue/dist/assets/NcIconSvgWrapper.css",
+          "kind": "import-statement",
+          "original": "../assets/NcIconSvgWrapper.css"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        },
+        {
+          "path": "node_modules/dompurify/dist/purify.es.mjs",
+          "kind": "import-statement",
+          "original": "dompurify"
+        },
+        {
+          "path": "node_modules/@nextcloud/vue/dist/chunks/_plugin-vue_export-helper.mjs",
+          "kind": "import-statement",
+          "original": "./_plugin-vue_export-helper.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/components/NcIconSvgWrapper/index.mjs": {
+      "bytes": 117,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/vue/dist/chunks/NcIconSvgWrapper.mjs",
+          "kind": "import-statement",
+          "original": "../../chunks/NcIconSvgWrapper.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/assets/NcLoadingIcon.css": {
+      "bytes": 632,
+      "imports": []
+    },
+    "node_modules/@nextcloud/vue/dist/chunks/NcLoadingIcon.mjs": {
+      "bytes": 2164,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/vue/dist/assets/NcLoadingIcon.css",
+          "kind": "import-statement",
+          "original": "../assets/NcLoadingIcon.css"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        },
+        {
+          "path": "node_modules/@nextcloud/vue/dist/chunks/_plugin-vue_export-helper.mjs",
+          "kind": "import-statement",
+          "original": "./_plugin-vue_export-helper.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/vue/dist/components/NcLoadingIcon/index.mjs": {
+      "bytes": 114,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/vue/dist/chunks/NcLoadingIcon.mjs",
+          "kind": "import-statement",
+          "original": "../../chunks/NcLoadingIcon.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/dialogs/dist/chunks/toast-C9tSmBYj.js": {
+      "bytes": 403840,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/dialogs/dist/assets/toast.css",
+          "kind": "import-statement",
+          "original": "../assets/toast.css"
+        },
+        {
+          "path": "node_modules/vue/dist/vue.runtime.esm-bundler.js",
+          "kind": "import-statement",
+          "original": "vue"
+        },
+        {
+          "path": "node_modules/@nextcloud/l10n/dist/gettext.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/l10n/gettext"
+        },
+        {
+          "path": "node_modules/@nextcloud/capabilities/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/capabilities"
+        },
+        {
+          "path": "node_modules/@nextcloud/event-bus/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/event-bus"
+        },
+        {
+          "path": "node_modules/@mdi/js/mdi.js",
+          "kind": "import-statement",
+          "original": "@mdi/js"
+        },
+        {
+          "path": "node_modules/@nextcloud/vue/dist/components/NcButton/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/vue/components/NcButton"
+        },
+        {
+          "path": "node_modules/@nextcloud/vue/dist/components/NcIconSvgWrapper/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/vue/components/NcIconSvgWrapper"
+        },
+        {
+          "path": "node_modules/@nextcloud/vue/dist/components/NcLoadingIcon/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/vue/components/NcLoadingIcon"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/dialogs/dist/toast.mjs": {
+      "bytes": 629,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/dialogs/dist/chunks/toast-C9tSmBYj.js",
+          "kind": "import-statement",
+          "original": "./chunks/toast-C9tSmBYj.js"
+        }
+      ],
+      "format": "esm"
+    },
     "src/dialog.mjs": {
-      "bytes": 13515,
+      "bytes": 15652,
       "imports": [
         {
           "path": "src/transfer.mjs",
@@ -880,6 +1518,11 @@
           "path": "node_modules/openpgp/dist/openpgp.min.mjs",
           "kind": "import-statement",
           "original": "openpgp"
+        },
+        {
+          "path": "node_modules/@nextcloud/dialogs/dist/toast.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/dialogs/toast"
         }
       ],
       "format": "esm"
@@ -906,6 +1549,7 @@
       "imports": [],
       "exports": [],
       "entryPoint": "src/main.js",
+      "cssBundle": "js/main.css",
       "inputs": {
         "node_modules/semver/internal/debug.js": {
           "bytesInOutput": 206
@@ -914,7 +1558,7 @@
           "bytesInOutput": 590
         },
         "node_modules/semver/internal/re.js": {
-          "bytesInOutput": 3432
+          "bytesInOutput": 3614
         },
         "node_modules/semver/internal/parse-options.js": {
           "bytesInOutput": 138
@@ -934,11 +1578,14 @@
         "node_modules/semver/functions/valid.js": {
           "bytesInOutput": 111
         },
+        "node_modules/escape-html/index.js": {
+          "bytesInOutput": 404
+        },
         "node_modules/@nextcloud/router/dist/index.mjs": {
           "bytesInOutput": 325
         },
         "node_modules/@nextcloud/event-bus/dist/index.mjs": {
-          "bytesInOutput": 1381
+          "bytesInOutput": 1420
         },
         "node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js": {
           "bytesInOutput": 560
@@ -973,23 +1620,134 @@
         "node_modules/@nextcloud/files/dist/ui/actions/fileAction.mjs": {
           "bytesInOutput": 1820
         },
+        "node_modules/@nextcloud/files/dist/node/fileType.mjs": {
+          "bytesInOutput": 52
+        },
+        "node_modules/@nextcloud/paths/dist/index.mjs": {
+          "bytesInOutput": 720
+        },
+        "node_modules/@nextcloud/files/dist/node/nodeData.mjs": {
+          "bytesInOutput": 2430
+        },
+        "node_modules/@nextcloud/files/dist/node/node.mjs": {
+          "bytesInOutput": 3388
+        },
+        "node_modules/@nextcloud/files/dist/node/file.mjs": {
+          "bytesInOutput": 85
+        },
+        "node_modules/dompurify/dist/purify.es.mjs": {
+          "bytesInOutput": 32262
+        },
+        "node_modules/@nextcloud/l10n/dist/chunks/translation-DoG5ZELJ.mjs": {
+          "bytesInOutput": 3110
+        },
+        "node_modules/@nextcloud/initial-state/dist/index.js": {
+          "bytesInOutput": 597
+        },
+        "node_modules/@nextcloud/capabilities/dist/index.mjs": {
+          "bytesInOutput": 209
+        },
+        "node_modules/@nextcloud/files/dist/dav/davPermissions.mjs": {
+          "bytesInOutput": 236
+        },
+        "node_modules/@nextcloud/files/dist/dav/davProperties.mjs": {
+          "bytesInOutput": 806
+        },
         "src/transfer.mjs": {
-          "bytesInOutput": 2423
+          "bytesInOutput": 4153
         },
         "node_modules/openpgp/dist/openpgp.min.mjs": {
-          "bytesInOutput": 372914
+          "bytesInOutput": 373464
         },
         "src/crypto.mjs": {
           "bytesInOutput": 1116
         },
+        "node_modules/@nextcloud/dialogs/dist/assets/toast.css": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@vue/shared/dist/shared.esm-bundler.js": {
+          "bytesInOutput": 4344
+        },
+        "node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js": {
+          "bytesInOutput": 16720
+        },
+        "node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js": {
+          "bytesInOutput": 41412
+        },
+        "node_modules/@vue/runtime-dom/dist/runtime-dom.esm-bundler.js": {
+          "bytesInOutput": 8482
+        },
+        "node_modules/vue/dist/vue.runtime.esm-bundler.js": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@nextcloud/l10n/dist/gettext.mjs": {
+          "bytesInOutput": 991
+        },
+        "node_modules/@mdi/js/mdi.js": {
+          "bytesInOutput": 119
+        },
+        "node_modules/@nextcloud/vue/dist/assets/NcButton.css": {
+          "bytesInOutput": 0
+        },
+        "node_modules/vue-router/dist/injectionSymbols-CGHHjbrE.js": {
+          "bytesInOutput": 18
+        },
+        "node_modules/vue-router/dist/vue-router.js": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@nextcloud/vue/dist/chunks/legacy.mjs": {
+          "bytesInOutput": 107
+        },
+        "node_modules/@nextcloud/vue/dist/chunks/useNcFormBox.mjs": {
+          "bytesInOutput": 108
+        },
+        "node_modules/@nextcloud/vue/dist/chunks/_plugin-vue_export-helper.mjs": {
+          "bytesInOutput": 70
+        },
+        "node_modules/@nextcloud/vue/dist/chunks/NcButton.mjs": {
+          "bytesInOutput": 1927
+        },
+        "node_modules/@nextcloud/vue/dist/assets/NcIconSvgWrapper.css": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@nextcloud/vue/dist/chunks/NcIconSvgWrapper.mjs": {
+          "bytesInOutput": 1035
+        },
+        "node_modules/@nextcloud/vue/dist/assets/NcLoadingIcon.css": {
+          "bytesInOutput": 0
+        },
+        "node_modules/@nextcloud/vue/dist/chunks/NcLoadingIcon.mjs": {
+          "bytesInOutput": 893
+        },
+        "node_modules/@nextcloud/dialogs/dist/chunks/toast-C9tSmBYj.js": {
+          "bytesInOutput": 371640
+        },
         "src/dialog.mjs": {
-          "bytesInOutput": 7056
+          "bytesInOutput": 7534
         },
         "src/main.js": {
           "bytesInOutput": 1135
         }
       },
-      "bytes": 403247
+      "bytes": 900449
+    },
+    "js/main.css": {
+      "imports": [],
+      "inputs": {
+        "node_modules/@nextcloud/dialogs/dist/assets/toast.css": {
+          "bytesInOutput": 1763
+        },
+        "node_modules/@nextcloud/vue/dist/assets/NcButton.css": {
+          "bytesInOutput": 6486
+        },
+        "node_modules/@nextcloud/vue/dist/assets/NcIconSvgWrapper.css": {
+          "bytesInOutput": 718
+        },
+        "node_modules/@nextcloud/vue/dist/assets/NcLoadingIcon.css": {
+          "bytesInOutput": 278
+        }
+      },
+      "bytes": 9246
     }
   }
 }

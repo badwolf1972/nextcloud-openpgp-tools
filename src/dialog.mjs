@@ -2,6 +2,7 @@ import {
     readFile,
     downloadFile,
     saveFile,
+    notifyFileCreated,
     canSaveToFolder,
     validateFilename,
     MAX_FILE_SIZE,
@@ -15,6 +16,10 @@ import {
 } from './crypto.mjs';
 
 import { readKey } from 'openpgp';
+import {
+    showSuccess,
+    showWarning,
+} from '@nextcloud/dialogs/toast';
 
 export function showOpenPGPDialog(node, folder, decrypt = false) {
     return new Promise(resolve => {
@@ -22,7 +27,7 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
         dialog.className = 'openpgp-dialog';
 
         dialog.innerHTML = `
-            <form autocomplete="off">
+            <form autocomplete="off" data-bwignore="true">
                 <h2></h2>
                 <div class="pgp-file"></div>
 
@@ -36,13 +41,13 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
 
                 <div class="pgp-field" id="pgp-password-field">
                     <label for="pgp-password">Password</label>
-                    <input id="pgp-password" type="password"
+                    <input id="pgp-password" type="password" data-bwignore="true"
                         autocomplete="new-password">
                 </div>
 
                 <div class="pgp-field" id="pgp-confirm-field">
                     <label for="pgp-confirm">Confirm password</label>
-                    <input id="pgp-confirm" type="password"
+                    <input id="pgp-confirm" type="password" data-bwignore="true"
                         autocomplete="new-password">
                 </div>
 
@@ -54,7 +59,7 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
 
                 <div class="pgp-field" id="pgp-passphrase-field" hidden>
                     <label for="pgp-passphrase">Private key passphrase</label>
-                    <input id="pgp-passphrase" type="password"
+                    <input id="pgp-passphrase" type="password" data-bwignore="true"
                         autocomplete="new-password">
                 </div>
 
@@ -178,6 +183,10 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
                 status.classList.remove('error');
 
                 busy = true;
+
+                if (dialog.contains(document.activeElement)) {
+                    document.activeElement.blur();
+                }
                 controls.forEach(c => c.disabled = true);
 
                 let keyData;
@@ -185,6 +194,9 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
                 let output;
                 let password;
                 let passphrase;
+                let completed = false;
+                let notification = '';
+                let refreshWarning = false;
 
                 try {
                     const keyMode = $('pgp-method').value === 'key';
@@ -308,13 +320,25 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
 
                         await saveFile(folder, filename, output);
 
-                        status.textContent =
-                            'File saved successfully: ' + filename +
-                            '. Close this window and refresh the file list.';
+                        completed = true;
+                        notification = 'File saved successfully: ' + filename;
+
+                        status.textContent = 'Updating file list...';
+
+                        try {
+                            await notifyFileCreated(folder, filename);
+                        } catch (error) {
+                            refreshWarning = true;
+                            console.warn(
+                                'OpenPGP Tools: File-list update failed',
+                                error
+                            );
+                        }
                     } else {
                         downloadFile(filename, output);
 
-                        status.textContent = decrypt
+                        completed = true;
+                        notification = decrypt
                             ? 'Decryption successful. Download requested.'
                             : 'Encryption successful. Download requested.';
                     }
@@ -347,6 +371,36 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
                     controls.forEach((c, i) => {
                         c.disabled = previousStates[i];
                     });
+
+                    if (completed) {
+                        dialog.close();
+
+                        try {
+                            if (refreshWarning) {
+                                showWarning(
+                                    notification +
+                                    '. Refresh the file list to see it.',
+                                    { timeout: 10000, isHTML: false }
+                                );
+                            } else {
+                                showSuccess(notification, {
+                                    timeout: 7000,
+                                    isHTML: false,
+                                });
+                            }
+                        } catch (error) {
+                            console.warn(
+                                'OpenPGP Tools: Notification failed',
+                                error
+                            );
+                            window.alert(
+                                notification +
+                                (refreshWarning
+                                    ? '. Refresh the file list to see it.'
+                                    : '')
+                            );
+                        }
+                    }
                 }
             }
         );

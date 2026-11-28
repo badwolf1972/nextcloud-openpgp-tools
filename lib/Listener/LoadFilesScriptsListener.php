@@ -18,5 +18,6 @@ class LoadFilesScriptsListener implements IEventListener {
 
         Util::addScript('openpgp_tools', 'main');
         Util::addStyle('openpgp_tools', 'main');
+        Util::addStyle('openpgp_tools', 'notifications');
     }
 }
