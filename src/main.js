@@ -1,3 +1,4 @@
+import { showOpenPGPDialog } from './dialog.mjs';
 import { registerFileAction } from '@nextcloud/files';
 
 const lockIcon = `<svg xmlns="http://www.w3.org/2000/svg"
@@ -30,9 +31,8 @@ registerFileAction({
     iconSvgInline: () => lockIcon,
     enabled: isSingleFile,
     order: 60,
-    exec: async ({ nodes }) => {
-        alert('OpenPGP encryption test: ' + nodes[0].basename);
-        return null;
+    exec: async ({ nodes, folder }) => {
+        return showOpenPGPDialog(nodes[0], folder, false);
     },
 });
 
@@ -44,9 +44,8 @@ registerFileAction({
         isSingleFile({ nodes }) &&
         /\.(pgp|gpg|asc)$/i.test(nodes[0].basename),
     order: 61,
-    exec: async ({ nodes }) => {
-        alert('OpenPGP decryption test: ' + nodes[0].basename);
-        return null;
+    exec: async ({ nodes, folder }) => {
+        return showOpenPGPDialog(nodes[0], folder, true);
     },
 });
 

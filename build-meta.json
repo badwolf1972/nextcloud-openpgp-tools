@@ -1,31 +1,5 @@
 {
   "inputs": {
-    "node_modules/@nextcloud/files/dist/permissions.mjs": {
-      "bytes": 573,
-      "imports": [],
-      "format": "esm"
-    },
-    "node_modules/@nextcloud/files/dist/utils/objectValidation.mjs": {
-      "bytes": 601,
-      "imports": [],
-      "format": "esm"
-    },
-    "node_modules/@nextcloud/files/dist/ui/navigation/column.mjs": {
-      "bytes": 1111,
-      "imports": [
-        {
-          "path": "node_modules/@nextcloud/files/dist/utils/objectValidation.mjs",
-          "kind": "import-statement",
-          "original": "../../utils/objectValidation.mjs"
-        }
-      ],
-      "format": "esm"
-    },
-    "node_modules/@nextcloud/files/dist/globalScope.mjs": {
-      "bytes": 187,
-      "imports": [],
-      "format": "esm"
-    },
     "node_modules/semver/internal/debug.js": {
       "bytes": 240,
       "imports": [],
@@ -198,6 +172,32 @@
           "original": "@nextcloud/browser-storage"
         }
       ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/permissions.mjs": {
+      "bytes": 573,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/utils/objectValidation.mjs": {
+      "bytes": 601,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/ui/navigation/column.mjs": {
+      "bytes": 1111,
+      "imports": [
+        {
+          "path": "node_modules/@nextcloud/files/dist/utils/objectValidation.mjs",
+          "kind": "import-statement",
+          "original": "../../utils/objectValidation.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@nextcloud/files/dist/globalScope.mjs": {
+      "bytes": 187,
+      "imports": [],
       "format": "esm"
     },
     "node_modules/@nextcloud/logger/dist/index.mjs": {
@@ -826,9 +826,41 @@
       ],
       "format": "esm"
     },
-    "src/main.js": {
-      "bytes": 1614,
+    "src/transfer.mjs": {
+      "bytes": 4485,
       "imports": [
+        {
+          "path": "node_modules/@nextcloud/auth/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/auth"
+        },
+        {
+          "path": "node_modules/@nextcloud/files/dist/index.mjs",
+          "kind": "import-statement",
+          "original": "@nextcloud/files"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/dialog.mjs": {
+      "bytes": 5453,
+      "imports": [
+        {
+          "path": "src/transfer.mjs",
+          "kind": "import-statement",
+          "original": "./transfer.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/main.js": {
+      "bytes": 1627,
+      "imports": [
+        {
+          "path": "src/dialog.mjs",
+          "kind": "import-statement",
+          "original": "./dialog.mjs"
+        },
         {
           "path": "node_modules/@nextcloud/files/dist/index.mjs",
           "kind": "import-statement",
@@ -863,19 +895,16 @@
           "bytesInOutput": 4331
         },
         "node_modules/semver/functions/major.js": {
-          "bytesInOutput": 84
+          "bytesInOutput": 87
         },
         "node_modules/semver/functions/parse.js": {
-          "bytesInOutput": 157
+          "bytesInOutput": 163
         },
         "node_modules/semver/functions/valid.js": {
-          "bytesInOutput": 109
-        },
-        "node_modules/@nextcloud/files/dist/globalScope.mjs": {
-          "bytesInOutput": 95
+          "bytesInOutput": 110
         },
         "node_modules/@nextcloud/event-bus/dist/index.mjs": {
-          "bytesInOutput": 1365
+          "bytesInOutput": 1366
         },
         "node_modules/@nextcloud/router/dist/index.mjs": {
           "bytesInOutput": 0
@@ -890,10 +919,16 @@
           "bytesInOutput": 31
         },
         "node_modules/@nextcloud/auth/dist/index.mjs": {
-          "bytesInOutput": 696
+          "bytesInOutput": 695
+        },
+        "node_modules/@nextcloud/files/dist/permissions.mjs": {
+          "bytesInOutput": 88
+        },
+        "node_modules/@nextcloud/files/dist/globalScope.mjs": {
+          "bytesInOutput": 95
         },
         "node_modules/@nextcloud/logger/dist/index.mjs": {
-          "bytesInOutput": 1953
+          "bytesInOutput": 1952
         },
         "node_modules/@nextcloud/files/dist/utils/logger.mjs": {
           "bytesInOutput": 60
@@ -907,11 +942,17 @@
         "node_modules/@nextcloud/files/dist/ui/actions/fileAction.mjs": {
           "bytesInOutput": 1816
         },
+        "src/transfer.mjs": {
+          "bytesInOutput": 88
+        },
+        "src/dialog.mjs": {
+          "bytesInOutput": 4353
+        },
         "src/main.js": {
-          "bytesInOutput": 1199
+          "bytesInOutput": 1131
         }
       },
-      "bytes": 18651
+      "bytes": 23121
     }
   }
 }
