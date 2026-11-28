@@ -6,6 +6,7 @@ import {
     canSaveToFolder,
     validateFilename,
     MAX_FILE_SIZE,
+    MAX_ENCRYPTED_FILE_SIZE,
 } from './transfer.mjs';
 
 import {
@@ -315,7 +316,12 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
 
                     status.textContent = 'Reading file from Nextcloud...';
 
-                    data = await readFile(node);
+                    data = await readFile(
+                        node,
+                        decrypt
+                            ? MAX_ENCRYPTED_FILE_SIZE
+                            : MAX_FILE_SIZE
+                    );
 
                     status.textContent = decrypt
                         ? 'Decrypting file in your browser...'

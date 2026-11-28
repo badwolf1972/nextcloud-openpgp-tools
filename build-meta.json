@@ -957,7 +957,7 @@
       "format": "esm"
     },
     "src/transfer.mjs": {
-      "bytes": 8133,
+      "bytes": 8251,
       "imports": [
         {
           "path": "node_modules/@nextcloud/router/dist/index.mjs",
@@ -1502,7 +1502,7 @@
       "format": "esm"
     },
     "src/dialog.mjs": {
-      "bytes": 17813,
+      "bytes": 18019,
       "imports": [
         {
           "path": "src/transfer.mjs",
@@ -1654,7 +1654,7 @@
           "bytesInOutput": 806
         },
         "src/transfer.mjs": {
-          "bytesInOutput": 4153
+          "bytesInOutput": 4200
         },
         "node_modules/openpgp/dist/openpgp.min.mjs": {
           "bytesInOutput": 373466
@@ -1723,13 +1723,13 @@
           "bytesInOutput": 371640
         },
         "src/dialog.mjs": {
-          "bytesInOutput": 8416
+          "bytesInOutput": 8424
         },
         "src/main.js": {
           "bytesInOutput": 1135
         }
       },
-      "bytes": 901333
+      "bytes": 901388
     },
     "js/main.css": {
       "imports": [],

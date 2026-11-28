@@ -8,6 +8,7 @@ import {
 import { emit } from '@nextcloud/event-bus';
 
 export const MAX_FILE_SIZE = 50 * 1024 * 1024;
+export const MAX_ENCRYPTED_FILE_SIZE = 75 * 1024 * 1024;
 
 function validateDavUrl(source) {
     const user = getCurrentUser();
@@ -85,13 +86,13 @@ export function canSaveToFolder(folder) {
     );
 }
 
-export async function readFile(node) {
+export async function readFile(node, maxSize = MAX_FILE_SIZE) {
     if (!(node.permissions & Permission.READ)) {
         throw new Error('You do not have permission to read this file');
     }
 
-    if (node.size > MAX_FILE_SIZE) {
-        throw new Error('File exceeds the current 50 MiB limit');
+    if (node.size > maxSize) {
+        throw new Error(`File exceeds the current ${maxSize / (1024 * 1024)} MiB limit`);
     }
 
     const url = validateDavUrl(node.encodedSource);
@@ -124,9 +125,9 @@ export async function readFile(node) {
 
             total += value.byteLength;
 
-            if (total > MAX_FILE_SIZE) {
+            if (total > maxSize) {
                 await reader.cancel();
-                throw new Error('File exceeds the current 50 MiB limit');
+                throw new Error(`File exceeds the current ${maxSize / (1024 * 1024)} MiB limit`);
             }
 
             chunks.push(value);
