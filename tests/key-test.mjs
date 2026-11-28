@@ -1,27 +1,43 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
+import { generateKey } from 'openpgp';
 
 import {
     encryptWithPublicKey,
     decryptWithPrivateKey,
 } from '../src/crypto.mjs';
 
-const original = await readFile(
-    'tests/interop/original.txt'
-);
+const original = randomBytes(65536);
+const passphrase = 'Temporary-Key-Test-Only';
 
-const publicKey = await readFile(
-    'tests/interop/public-key.asc', 'utf8'
-);
+console.log('Generating temporary RSA 3072-bit test keys...');
 
-const privateKey = await readFile(
-    'tests/interop/private-key.asc', 'utf8'
-);
+const { publicKey, privateKey } = await generateKey({
+    type: 'rsa',
+    rsaBits: 3072,
+    userIDs: [{
+        name: 'OpenPGP Tools Test',
+        email: 'test@example.invalid',
+    }],
+    passphrase,
+    format: 'armored',
+});
+
+const unrelated = await generateKey({
+    type: 'rsa',
+    rsaBits: 3072,
+    userIDs: [{
+        name: 'Unrelated Test Key',
+        email: 'unrelated@example.invalid',
+    }],
+    passphrase,
+    format: 'armored',
+});
 
 for (const armored of [false, true]) {
     const encrypted = await encryptWithPublicKey(
         original,
-        'original.txt',
+        'test.bin',
         publicKey,
         armored
     );
@@ -29,19 +45,16 @@ for (const armored of [false, true]) {
     const result = await decryptWithPrivateKey(
         encrypted,
         privateKey,
-        'Temporary-Key-Test-Only'
+        passphrase
     );
 
     assert.deepEqual(Buffer.from(result.data), original);
-    assert.equal(result.filename, 'original.txt');
+    assert.equal(result.filename, 'test.bin');
 
-    const output = 'tests/interop/key-encrypted.' +
-        (armored ? 'asc' : 'pgp');
-
-    await writeFile(output, encrypted);
-
-    console.log('PASS: Public/private key encryption',
-        armored ? '(ASCII armor)' : '(binary)');
+    console.log(
+        'PASS: Public/private key encryption',
+        armored ? '(ASCII armor)' : '(binary)'
+    );
 
     await assert.rejects(
         () => decryptWithPrivateKey(
@@ -51,7 +64,19 @@ for (const armored of [false, true]) {
         )
     );
 
-    console.log('PASS: Incorrect private key passphrase rejected');
+    console.log(
+        'PASS: Incorrect private key passphrase rejected'
+    );
+
+    await assert.rejects(
+        () => decryptWithPrivateKey(
+            encrypted,
+            unrelated.privateKey,
+            passphrase
+        )
+    );
+
+    console.log('PASS: Unrelated private key rejected');
 }
 
 console.log('All public/private key tests passed');
