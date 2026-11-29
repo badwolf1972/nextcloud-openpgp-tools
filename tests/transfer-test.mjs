@@ -1,4 +1,10 @@
 import assert from 'node:assert/strict';
+import { JSDOM } from 'jsdom';
+
+const dom = new JSDOM('');
+globalThis.DOMParser = dom.window.DOMParser;
+globalThis.testFileEvents = [];
+
 import { build } from 'esbuild';
 
 const origin = 'https://nextcloud.example.invalid';
@@ -25,14 +31,20 @@ const mocks = {
             READ: 1,
             CREATE: 4
         };
-        export class File {}
+        export class File {
+            constructor(properties) {
+                Object.assign(this, properties);
+            }
+        }
     `,
     '@nextcloud/files/dav': `
         export const getDefaultPropfind = () => '';
         export const parsePermissions = () => 31;
     `,
     '@nextcloud/event-bus': `
-        export const emit = () => {};
+        export const emit = (name, file) => {
+            globalThis.testFileEvents.push({ name, file });
+        };
     `,
 };
 
@@ -81,6 +93,7 @@ globalThis.fetch = async () => {
 const {
     readFile,
     saveFile,
+    notifyFileCreated,
 } = await import(
     'data:text/javascript;base64,' +
     Buffer.from(result.outputFiles[0].text).toString('base64')
@@ -301,6 +314,368 @@ try {
     assert.ok(chunk.every(byte => byte === 0));
 
     console.log('PASS: Successful download buffer cleanup');
+
+    // Reject unsafe URLs before making network requests.
+    let networkCalls = 0;
+
+    globalThis.fetch = async () => {
+        networkCalls++;
+        throw new Error('Unexpected network request');
+    };
+
+    const unsafeUrls = [
+        ['External domain',
+            'https://external.example.invalid/file.bin'],
+
+        ['Insecure HTTP',
+            prefix.replace('https:', 'http:') + '/file.bin'],
+
+        ['Another user',
+            root + '/files/anotheruser/file.bin'],
+
+        ['Misleading username prefix',
+            root + '/files/testuser2/file.bin'],
+
+        ['Embedded credentials',
+            prefix.replace('https://', 'https://user:pass@') +
+            '/file.bin'],
+
+        ['Query string',
+            prefix + '/file.bin?test=1'],
+
+        ['URL fragment',
+            prefix + '/file.bin#test'],
+
+        ['Directory traversal',
+            prefix + '/%2e%2e/anotheruser/file.bin'],
+
+        ['Encoded slash',
+            prefix + '/folder%2Ffile.bin'],
+
+        ['Encoded backslash',
+            prefix + '/folder%5Cfile.bin'],
+
+        ['Outside WebDAV namespace',
+            origin + '/index.php'],
+
+        ['Malformed percent encoding',
+            prefix + '/file%ZZ.bin'],
+
+        ['Encoded null byte',
+            prefix + '/file%00.bin'],
+    ];
+
+    for (const [label, encodedSource] of unsafeUrls) {
+        await assert.rejects(
+            () => readFile({
+                ...node,
+                encodedSource,
+            }),
+            /Invalid|Unsupported|Unsafe/
+        );
+
+        assert.equal(networkCalls, 0);
+
+        console.log('PASS: Rejected URL -', label);
+    }
+
+    // Reject unsafe upload destinations.
+    for (const [label, encodedSource] of unsafeUrls) {
+        await assert.rejects(
+            () => saveFile({
+                ...folder,
+                encodedSource,
+            }, 'output.pgp', data),
+            /Invalid|Unsupported|Unsafe/
+        );
+
+        assert.equal(networkCalls, 0);
+
+        console.log('PASS: Rejected upload URL -', label);
+    }
+
+    // Reject unsafe output filenames.
+    const unsafeFilenames = [
+        '',
+        '   ',
+        '.',
+        '..',
+        '../output.pgp',
+        'folder/output.pgp',
+        'folder\\output.pgp',
+        'file\x00.pgp',
+        'file\n.pgp',
+        'file\r.pgp',
+        'a'.repeat(256),
+    ];
+
+    for (const filename of unsafeFilenames) {
+        await assert.rejects(
+            () => saveFile(folder, filename, data),
+            /Invalid output filename/
+        );
+
+        assert.equal(networkCalls, 0);
+
+        console.log(
+            'PASS: Rejected filename -',
+            JSON.stringify(filename)
+        );
+    }
+
+    // Reject downloads without read permission.
+    await assert.rejects(
+        () => readFile({
+            ...node,
+            permissions: 0,
+        }),
+        /permission to read/
+    );
+
+    assert.equal(networkCalls, 0);
+
+    console.log('PASS: Download permission enforcement');
+
+    // Reject uploads without create permission.
+    await assert.rejects(
+        () => saveFile({
+            ...folder,
+            permissions: 0,
+        }, 'output.pgp', data),
+        /cannot create files/
+    );
+
+    assert.equal(networkCalls, 0);
+
+    console.log('PASS: Upload permission enforcement');
+
+    // Reject uploads to non-WebDAV locations.
+    await assert.rejects(
+        () => saveFile({
+            ...folder,
+            isDavResource: false,
+        }, 'output.pgp', data),
+        /cannot create files/
+    );
+
+    assert.equal(networkCalls, 0);
+
+    console.log('PASS: Non-WebDAV destination rejected');
+
+    // WebDAV metadata validation.
+    const metadataFolder = {
+        ...folder,
+        source: prefix,
+        root: '/files/testuser',
+    };
+
+    const metadataPath = new URL(
+        prefix + '/output.pgp'
+    ).pathname;
+
+    const metadataProperties = `
+        <oc:fileid>12345</oc:fileid>
+        <oc:permissions>RGDNVW</oc:permissions>
+        <d:getcontentlength>4</d:getcontentlength>
+        <d:getcontenttype>application/octet-stream</d:getcontenttype>
+        <d:displayname>output.pgp</d:displayname>
+        <oc:owner-id>testuser</oc:owner-id>
+        <oc:has-preview>false</oc:has-preview>
+    `;
+
+    const resourceResponse = (
+        href = metadataPath,
+        properties = metadataProperties,
+        status = '200 OK'
+    ) => `
+        <d:response>
+            <d:href>${href}</d:href>
+            <d:propstat>
+                <d:prop>${properties}</d:prop>
+                <d:status>HTTP/1.1 ${status}</d:status>
+            </d:propstat>
+        </d:response>
+    `;
+
+    const wrapMetadata = responses => `
+        <d:multistatus
+            xmlns:d="DAV:"
+            xmlns:oc="http://owncloud.org/ns">
+            ${responses}
+        </d:multistatus>
+    `;
+
+    const validMetadata = wrapMetadata(resourceResponse());
+
+    // Successful metadata lookup.
+    globalThis.testFileEvents.length = 0;
+
+    globalThis.fetch = async (url, options) => {
+        assert.equal(url.href, prefix + '/output.pgp');
+        assert.equal(options.method, 'PROPFIND');
+        assert.equal(options.headers.Depth, '0');
+        assert.equal(options.headers.requesttoken, 'test-token');
+        assert.equal(options.credentials, 'same-origin');
+        assert.equal(options.redirect, 'error');
+        assert.equal(options.cache, 'no-store');
+        assert.ok(options.signal instanceof AbortSignal);
+
+        return new Response(validMetadata, { status: 207 });
+    };
+
+    await notifyFileCreated(metadataFolder, 'output.pgp');
+
+    assert.equal(globalThis.testFileEvents.length, 1);
+
+    const event = globalThis.testFileEvents[0];
+
+    assert.equal(event.name, 'files:node:created');
+    assert.equal(event.file.id, 12345);
+    assert.equal(event.file.size, 4);
+    assert.equal(event.file.owner, 'testuser');
+    assert.equal(event.file.source, prefix + '/output.pgp');
+    assert.equal(event.file.displayname, 'output.pgp');
+
+    console.log('PASS: Valid metadata and file-created event');
+
+    // Invalid metadata must never emit a file-created event.
+    const invalidMetadata = [
+        [
+            'Malformed XML',
+            '<root><broken></root>',
+            /Invalid WebDAV metadata response/
+        ],
+        [
+            'Missing resource response',
+            wrapMetadata(''),
+            /Unexpected WebDAV metadata response/
+        ],
+        [
+            'Multiple resource responses',
+            wrapMetadata(resourceResponse() + resourceResponse()),
+            /Unexpected WebDAV metadata response/
+        ],
+        [
+            'Missing resource identity',
+            validMetadata.replace(
+                '<d:href>' + metadataPath + '</d:href>', ''
+            ),
+            /Missing WebDAV resource identity/
+        ],
+        [
+            'Mismatched filename',
+            wrapMetadata(resourceResponse(
+                metadataPath.replace('output.pgp', 'wrong.pgp')
+            )),
+            /WebDAV metadata resource mismatch/
+        ],
+        [
+            'External resource identity',
+            wrapMetadata(resourceResponse(
+                'https://external.example.invalid/output.pgp'
+            )),
+            /Invalid or insecure file URL/
+        ],
+        [
+            'Missing file ID',
+            validMetadata.replace(
+                '<oc:fileid>12345</oc:fileid>', ''
+            ),
+            /Incomplete file metadata/
+        ],
+        [
+            'Invalid file ID',
+            validMetadata.replace(
+                '<oc:fileid>12345</oc:fileid>',
+                '<oc:fileid>invalid</oc:fileid>'
+            ),
+            /Incomplete file metadata/
+        ],
+        [
+            'Negative file size',
+            validMetadata.replace(
+                '<d:getcontentlength>4</d:getcontentlength>',
+                '<d:getcontentlength>-1</d:getcontentlength>'
+            ),
+            /Incomplete file metadata/
+        ],
+        [
+            'Missing permissions',
+            validMetadata.replace(
+                '<oc:permissions>RGDNVW</oc:permissions>', ''
+            ),
+            /Incomplete file metadata/
+        ],
+        [
+            'Unsuccessful property status',
+            wrapMetadata(resourceResponse(
+                metadataPath, metadataProperties, '404 Not Found'
+            )),
+            /Incomplete file metadata/
+        ],
+    ];
+
+    for (const [label, xml, expected] of invalidMetadata) {
+        globalThis.testFileEvents.length = 0;
+
+        globalThis.fetch = async () =>
+            new Response(xml, { status: 207 });
+
+        await assert.rejects(
+            () => notifyFileCreated(metadataFolder, 'output.pgp'),
+            expected
+        );
+
+        assert.equal(globalThis.testFileEvents.length, 0);
+
+        console.log('PASS: Rejected metadata -', label);
+    }
+
+    // Unexpected HTTP status.
+    globalThis.testFileEvents.length = 0;
+
+    globalThis.fetch = async () =>
+        new Response(null, { status: 403 });
+
+    await assert.rejects(
+        () => notifyFileCreated(metadataFolder, 'output.pgp'),
+        /File metadata request failed: HTTP 403/
+    );
+
+    assert.equal(globalThis.testFileEvents.length, 0);
+
+    console.log('PASS: Metadata HTTP failure');
+
+    // Potentially dangerous property names.
+    const suspiciousProperties = metadataProperties + `
+        <oc:__proto__>unexpected</oc:__proto__>
+        <oc:constructor>unexpected</oc:constructor>
+        <oc:prototype>unexpected</oc:prototype>
+    `;
+
+    globalThis.fetch = async () => new Response(
+        wrapMetadata(resourceResponse(
+            metadataPath, suspiciousProperties
+        )),
+        { status: 207 }
+    );
+
+    await notifyFileCreated(metadataFolder, 'output.pgp');
+
+    assert.equal(globalThis.testFileEvents.length, 1);
+
+    const attributes =
+        globalThis.testFileEvents[0].file.attributes;
+
+    assert.equal(Object.getPrototypeOf(attributes), null);
+
+    for (const name of [
+        '__proto__', 'constructor', 'prototype'
+    ]) {
+        assert.equal(Object.hasOwn(attributes, name), false);
+    }
+
+    console.log('PASS: Dangerous metadata properties excluded');
 
     console.log('All transfer tests passed');
 
