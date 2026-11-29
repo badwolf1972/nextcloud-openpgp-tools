@@ -1,0 +1,5 @@
+Package: @nextcloud/vue
+Version: 9.14.1
+Author: Nextcloud GmbH and Nextcloud contributors
+Licence: AGPL-3.0-or-later
+Source: https://github.com/nextcloud-libraries/nextcloud-vue

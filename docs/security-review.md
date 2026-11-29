@@ -1,7 +1,7 @@
-# OpenPGP Tools - Preliminary Security Review
+# OpenPGP Tools - Internal Security Review
 
 Version: 0.1.0
-Review date: 2026-11-28
+Review date: 2026-11-29
 
 ## Dependency assessment
 
@@ -16,7 +16,7 @@ Installed dependencies:
 - OpenPGP.js 6.3.3
 
 esbuild output analysis:
-- JavaScript bundle: 901333 bytes
+- JavaScript bundle: 903868 bytes
 - Generated CSS: 9246 bytes
 - minimatch contribution: 0 bytes
 - webdav contribution: 0 bytes
@@ -42,3 +42,32 @@ to the server.
 
 This is a preliminary internal security review,
 not an independent security audit.
+
+## Final security hardening
+
+Completed on 2026-11-29.
+
+- Strict WebDAV URL validation before URL normalisation.
+- Rejection of unsafe and ambiguous path components.
+- Same-origin HTTPS enforcement.
+- Strict decimal validation of file metadata.
+- File size and decompression limits.
+- Protection against accidental file overwriting.
+- Best-effort clearing of sensitive byte buffers.
+- Recipient fingerprint confirmation.
+- Password strength guidance.
+- Keyboard navigation and modal focus isolation.
+
+## Final validation
+
+All 221 automated test cases passed.
+
+All 10 final live browser regression checks passed.
+
+GnuPG interoperability and large-file processing
+were successfully tested.
+
+Security-tested Git commit: b73c3a0
+Security-tested Git tag: v0.1.0-security-tested
+
+No independent external security audit has been performed.
