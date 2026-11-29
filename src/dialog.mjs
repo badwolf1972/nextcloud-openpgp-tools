@@ -282,13 +282,19 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
                         );
 
                         const keyHeader = new TextDecoder().decode(
-                            keyData.slice(0, 100)
+                            keyData.subarray(0, 100)
                         );
 
                         if (keyHeader.trimStart().startsWith(
                             '-----BEGIN PGP'
                         )) {
-                            keyData = new TextDecoder().decode(keyData);
+                            const keyBytes = keyData;
+
+                            try {
+                                keyData = new TextDecoder().decode(keyBytes);
+                            } finally {
+                                keyBytes.fill(0);
+                            }
                         }
 
                         if (!decrypt) {
@@ -329,7 +335,7 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
 
                     if (decrypt) {
                         const header = new TextDecoder().decode(
-                            data.slice(0, 100)
+                            data.subarray(0, 100)
                         );
 
                         const message = header.trimStart().startsWith(

@@ -1512,7 +1512,7 @@
       "format": "esm"
     },
     "src/dialog.mjs": {
-      "bytes": 18019,
+      "bytes": 18239,
       "imports": [
         {
           "path": "src/transfer.mjs",
@@ -1736,13 +1736,13 @@
           "bytesInOutput": 371640
         },
         "src/dialog.mjs": {
-          "bytesInOutput": 8424
+          "bytesInOutput": 8462
         },
         "src/main.js": {
           "bytesInOutput": 1135
         }
       },
-      "bytes": 902907
+      "bytes": 902945
     },
     "js/main.css": {
       "imports": [],
