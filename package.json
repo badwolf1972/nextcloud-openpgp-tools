@@ -4,7 +4,7 @@
   "description": "Client-side OpenPGP encryption and decryption for Nextcloud",
   "main": "index.js",
   "scripts": {
-    "test": "node tests/password-test.mjs && node tests/key-test.mjs && node tests/integrity-test.mjs && node tests/decompression-test.mjs && node tests/plaintext-limit-test.mjs && node tests/dav-security-test.mjs && node tests/transfer-test.mjs",
+    "test": "node tests/password-test.mjs && node tests/key-test.mjs && node tests/integrity-test.mjs && node tests/decompression-test.mjs && node tests/plaintext-limit-test.mjs && node tests/dav-security-test.mjs && node tests/transfer-test.mjs && node tests/malformed-test.mjs && node tests/key-format-test.mjs",
     "test:large": "node tests/large-file-test.mjs"
   },
   "keywords": [],
