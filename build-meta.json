@@ -956,8 +956,13 @@
       ],
       "format": "esm"
     },
+    "src/dav-security.mjs": {
+      "bytes": 927,
+      "imports": [],
+      "format": "esm"
+    },
     "src/transfer.mjs": {
-      "bytes": 8251,
+      "bytes": 10458,
       "imports": [
         {
           "path": "node_modules/@nextcloud/router/dist/index.mjs",
@@ -983,6 +988,11 @@
           "path": "node_modules/@nextcloud/event-bus/dist/index.mjs",
           "kind": "import-statement",
           "original": "@nextcloud/event-bus"
+        },
+        {
+          "path": "src/dav-security.mjs",
+          "kind": "import-statement",
+          "original": "./dav-security.mjs"
         }
       ],
       "format": "esm"
@@ -993,7 +1003,7 @@
       "format": "esm"
     },
     "src/crypto.mjs": {
-      "bytes": 2518,
+      "bytes": 2913,
       "imports": [
         {
           "path": "node_modules/openpgp/dist/openpgp.min.mjs",
@@ -1653,14 +1663,17 @@
         "node_modules/@nextcloud/files/dist/dav/davProperties.mjs": {
           "bytesInOutput": 806
         },
+        "src/dav-security.mjs": {
+          "bytesInOutput": 426
+        },
         "src/transfer.mjs": {
-          "bytesInOutput": 4200
+          "bytesInOutput": 5087
         },
         "node_modules/openpgp/dist/openpgp.min.mjs": {
           "bytesInOutput": 373466
         },
         "src/crypto.mjs": {
-          "bytesInOutput": 1116
+          "bytesInOutput": 1322
         },
         "node_modules/@nextcloud/dialogs/dist/assets/toast.css": {
           "bytesInOutput": 0
@@ -1729,7 +1742,7 @@
           "bytesInOutput": 1135
         }
       },
-      "bytes": 901388
+      "bytes": 902907
     },
     "js/main.css": {
       "imports": [],

@@ -6,9 +6,13 @@ import {
     parsePermissions,
 } from '@nextcloud/files/dav';
 import { emit } from '@nextcloud/event-bus';
+import { validateDavPath } from './dav-security.mjs';
 
 export const MAX_FILE_SIZE = 50 * 1024 * 1024;
 export const MAX_ENCRYPTED_FILE_SIZE = 75 * 1024 * 1024;
+
+const TRANSFER_TIMEOUT = 300000;
+const METADATA_TIMEOUT = 10000;
 
 function validateDavUrl(source) {
     const user = getCurrentUser();
@@ -47,6 +51,8 @@ function validateDavUrl(source) {
     ) {
         throw new Error('Unsupported WebDAV location');
     }
+
+    validateDavPath(url.pathname);
 
     return url;
 }
@@ -97,54 +103,89 @@ export async function readFile(node, maxSize = MAX_FILE_SIZE) {
 
     const url = validateDavUrl(node.encodedSource);
 
-    const response = await fetch(url, {
-        method: 'GET',
-        credentials: 'same-origin',
-        redirect: 'error',
-        cache: 'no-store',
-        headers: requestHeaders(),
-    });
-
-    if (!response.ok) {
-        throw new Error('File download failed: HTTP ' + response.status);
-    }
-
-    if (!response.body) {
-        throw new Error('File response is unavailable');
-    }
-
-    const reader = response.body.getReader();
+    const signal = AbortSignal.timeout(TRANSFER_TIMEOUT);
+    const headers = requestHeaders();
     const chunks = [];
+    let reader;
     let total = 0;
 
     try {
+        const response = await fetch(url, {
+            method: 'GET',
+            signal,
+            credentials: 'same-origin',
+            redirect: 'error',
+            cache: 'no-store',
+            headers,
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                'File download failed: HTTP ' + response.status
+            );
+        }
+
+        if (!response.body) {
+            throw new Error('File response is unavailable');
+        }
+
+        reader = response.body.getReader();
+
         while (true) {
             const { done, value } = await reader.read();
 
             if (done) break;
 
+            chunks.push(value);
             total += value.byteLength;
 
             if (total > maxSize) {
-                await reader.cancel();
-                throw new Error(`File exceeds the current ${maxSize / (1024 * 1024)} MiB limit`);
+                throw new Error(
+                    `File exceeds the current ${maxSize / (1024 * 1024)} MiB limit`
+                );
             }
-
-            chunks.push(value);
         }
+
+        const data = new Uint8Array(total);
+        let offset = 0;
+
+        for (const chunk of chunks) {
+            data.set(chunk, offset);
+            offset += chunk.byteLength;
+        }
+
+        return data;
+
+    } catch (error) {
+        if (reader) {
+            try {
+                await reader.cancel();
+            } catch {
+                // The connection may already be closed.
+            }
+        }
+
+        if (signal.aborted) {
+            throw new Error('File download timed out. Please try again.');
+        }
+
+        if (error instanceof TypeError) {
+            throw new Error('File download connection failed.');
+        }
+
+        throw error;
+
     } finally {
-        reader.releaseLock();
+        for (const chunk of chunks) {
+            chunk.fill(0);
+        }
+
+        chunks.length = 0;
+
+        if (reader) {
+            reader.releaseLock();
+        }
     }
-
-    const data = new Uint8Array(total);
-    let offset = 0;
-
-    for (const chunk of chunks) {
-        data.set(chunk, offset);
-        offset += chunk.byteLength;
-    }
-
-    return data;
 }
 
 export async function saveFile(folder, filename, data) {
@@ -161,17 +202,34 @@ export async function saveFile(folder, filename, data) {
         '/' + encodeURIComponent(filename)
     );
 
-    const response = await fetch(url, {
-        method: 'PUT',
-        credentials: 'same-origin',
-        redirect: 'error',
-        headers: {
-            ...requestHeaders(),
-            'Content-Type': 'application/octet-stream',
-            'If-None-Match': '*',
-        },
-        body: data,
-    });
+    const headers = {
+        ...requestHeaders(),
+        'Content-Type': 'application/octet-stream',
+        'If-None-Match': '*',
+    };
+
+    let response;
+
+    try {
+        response = await fetch(url, {
+            method: 'PUT',
+            signal: AbortSignal.timeout(TRANSFER_TIMEOUT),
+            credentials: 'same-origin',
+            redirect: 'error',
+            headers,
+            body: data,
+        });
+    } catch (error) {
+        const reason = error.name === 'TimeoutError'
+            ? 'File upload timed out.'
+            : 'File upload connection failed.';
+
+        throw new Error(
+            reason +
+            ' The save outcome is unknown. ' +
+            'Refresh the file list before retrying.'
+        );
+    }
 
     if (response.status === 412) {
         throw new Error(
@@ -227,7 +285,7 @@ export async function notifyFileCreated(folder, filename) {
             'Depth': '0',
         },
         body: getDefaultPropfind(),
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(METADATA_TIMEOUT),
     });
 
     if (response.status !== 207) {
@@ -254,8 +312,32 @@ export async function notifyFileCreated(folder, filename) {
         throw new Error('Unexpected WebDAV metadata response');
     }
 
+    const hrefs = responses[0].getElementsByTagNameNS(
+        dav, 'href'
+    );
+
+    if (hrefs.length !== 1 || !hrefs[0].textContent) {
+        throw new Error('Missing WebDAV resource identity');
+    }
+
+    const returnedUrl = validateDavUrl(
+        hrefs[0].textContent
+    );
+
+    const decodePath = pathname =>
+        pathname.split('/').map(
+            segment => decodeURIComponent(segment)
+        ).join('/');
+
+    if (
+        decodePath(returnedUrl.pathname) !==
+        decodePath(url.pathname)
+    ) {
+        throw new Error('WebDAV metadata resource mismatch');
+    }
+
     const properties = new Map();
-    const attributes = {};
+    const attributes = Object.create(null);
 
     for (const propstat of responses[0].getElementsByTagNameNS(
         dav, 'propstat'
@@ -278,7 +360,13 @@ export async function notifyFileCreated(folder, filename) {
                 element.textContent
             );
 
-            attributes[element.localName] = element.textContent;
+            if (![
+                '__proto__',
+                'constructor',
+                'prototype',
+            ].includes(element.localName)) {
+                attributes[element.localName] = element.textContent;
+            }
         }
     }
 
