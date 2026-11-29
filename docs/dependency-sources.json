@@ -1,0 +1,279 @@
+[
+  {
+    "name": "@mdi/js",
+    "version": "7.4.47",
+    "license": "Apache-2.0",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/Templarian/MaterialDesign-JS.git"
+    },
+    "resolved": "https://registry.npmjs.org/@mdi/js/-/js-7.4.47.tgz",
+    "integrity": "sha512-KPnNOtm5i2pMabqZxpUz7iQf+mfrYZyKCZ8QNz85czgEt7cuHcGorWfdzUMWYA0SD+a6Hn4FmJ+YhzzzjkTZrQ==",
+    "gitHead": "47d99c7b945bd5c080d9bc9acb4d1c6bc38ef06c"
+  },
+  {
+    "name": "@nextcloud/auth",
+    "version": "2.6.0",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-auth"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/auth/-/auth-2.6.0.tgz",
+    "integrity": "sha512-VkT87+9UqpPi7O36bVEE4/MxWF8d90VQcuMlvKltsZyLSLkEGrPXgowtD75Y54k60/8SR6mXbeqBwapi8dDUbA==",
+    "gitHead": "717ddcce47fb04bbdb0f97a613ee6e0770a36c0d"
+  },
+  {
+    "name": "@nextcloud/browser-storage",
+    "version": "0.5.0",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-browser-storage"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/browser-storage/-/browser-storage-0.5.0.tgz",
+    "integrity": "sha512-usYr4GlJQlK3hgZURvklqWb9ivi7sgsSuFqXrs7s4hl1LTS4enzPrnkQumm6nRsQruf0ITS+OBsK+oELEbvYPA==",
+    "gitHead": "71e01103cca5ee488e137a6cd3f91c33c1dcbbb0"
+  },
+  {
+    "name": "@nextcloud/capabilities",
+    "version": "1.2.1",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-capabilities"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/capabilities/-/capabilities-1.2.1.tgz",
+    "integrity": "sha512-snZ0/910zzwN6PDsIlx2Uvktr1S5x0ClhDUnfPlCj7ntNvECzuVHNY5wzby22LIkc+9ZjaDKtCwuCt2ye+9p/Q==",
+    "gitHead": "e0c129322cd00450bde9fc79f8a8bd0b776d6c03"
+  },
+  {
+    "name": "@nextcloud/dialogs",
+    "version": "8.0.0",
+    "license": "AGPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-dialogs"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/dialogs/-/dialogs-8.0.0.tgz",
+    "integrity": "sha512-8uN59XKOMk7MVCh0Nxdd8hvZmZQxlVIRv8s1GrhC5+Ub0hD6yJ/8XyruF54lrkmGmBqh048/i/ZER93vwfRpDg==",
+    "gitHead": "3b164b879e47927d21dda1e47bb746ff738794be"
+  },
+  {
+    "name": "@nextcloud/event-bus",
+    "version": "3.3.3",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud/nextcloud-event-bus"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/event-bus/-/event-bus-3.3.3.tgz",
+    "integrity": "sha512-zIfvKmUGkXpVzRKoXrcO9hkoiKDm65fqNxy/XIbIxrQhZByPq3gDkjBpnu3V5Gs8JdYwa73R8DjzV9oH8HYhIg==",
+    "gitHead": "4dfdb6fd5a84a33a071ff1220cb4a35a581602f2"
+  },
+  {
+    "name": "@nextcloud/files",
+    "version": "4.1.1",
+    "license": "AGPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-files.git"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/files/-/files-4.1.1.tgz",
+    "integrity": "sha512-3fvaBNObXFjVgFm0FvPXr+rtYh2CUGAc0+98dhIP0AC7Q+UCVYIwyB3tsSBGP29HnqGWqGRY7nZaj7gI7NzbvQ==",
+    "gitHead": "d3ad84c9d8dafe3de49bb71138e72d8acb8123b9"
+  },
+  {
+    "name": "@nextcloud/initial-state",
+    "version": "3.0.0",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-initial-state"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/initial-state/-/initial-state-3.0.0.tgz",
+    "integrity": "sha512-cV+HBdkQJGm8FxkBI5rFT/FbMNWNBvpbj6OPrg4Ae4YOOsQ15CL8InPOAw1t4XkOkQK2NEdUGQLVUz/19wXbdQ==",
+    "gitHead": "e2be97d23e826b5b1293df3ccaec1d56825a49a8"
+  },
+  {
+    "name": "@nextcloud/l10n",
+    "version": "3.4.1",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-l10n"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/l10n/-/l10n-3.4.1.tgz",
+    "integrity": "sha512-aTFinTcKiK2gEXwLgutXekpZZ8/v/4QiC8C3QCLH5m0o+WtxsBC+fqV142ebC/rfDnzCLhY4ZtswSu8bFbZocg==",
+    "gitHead": "6336e99692d7ff7cd449fc0229039c8148cc3748"
+  },
+  {
+    "name": "@nextcloud/logger",
+    "version": "3.0.3",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-logger"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/logger/-/logger-3.0.3.tgz",
+    "integrity": "sha512-TcbVRL4/O5ffI1RXFmQAFD3gwwT15AAdr1770x+RNqVvfBdoGVyhzOwCIyA5Vfc3fA1iJXFa+rE6buJZSoqlcw==",
+    "gitHead": "193721b95de54ee49713d92e3eee1bca480d9ad4"
+  },
+  {
+    "name": "@nextcloud/paths",
+    "version": "3.1.0",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-paths"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/paths/-/paths-3.1.0.tgz",
+    "integrity": "sha512-vtFYA/kthaUDzu6KejTOL1OwnOy7/yynq5zdB/UBpYacAWjUX5Ddh4OMWx3rEavkBJ9/QGhrFryNJLjNfe8OQA==",
+    "gitHead": "57957b2a05b5b9883b44c81843682ca3da15d28e"
+  },
+  {
+    "name": "@nextcloud/router",
+    "version": "3.1.0",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/nextcloud-libraries/nextcloud-router"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/router/-/router-3.1.0.tgz",
+    "integrity": "sha512-e4dkIaxRSwdZJlZFpn9x03QgBn/Sa2hN1hp/BA7+AbzykmSAlKuWfdmX8j/8ewrLpQwYmZR23IZO9XwpJXq2Uw==",
+    "gitHead": "636979a76e01467a3a033e73e38148dc36b34810"
+  },
+  {
+    "name": "@nextcloud/vue",
+    "version": "9.14.1",
+    "license": "AGPL-3.0-or-later",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/nextcloud-libraries/nextcloud-vue.git"
+    },
+    "resolved": "https://registry.npmjs.org/@nextcloud/vue/-/vue-9.14.1.tgz",
+    "integrity": "sha512-qLCYNx0fFy2ZI+2e6nmNtzNfHsU/utwCM+u67kqLUi/Uk11RrFxEXb2DxOJwodbF2K/EArtmuk3l9FJqYJ6v/g==",
+    "gitHead": "19a99446e594757a50a36a9ac4589d9a9c702259"
+  },
+  {
+    "name": "@vue/reactivity",
+    "version": "3.5.46",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/vuejs/core.git",
+      "directory": "packages/reactivity"
+    },
+    "resolved": "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.46.tgz",
+    "integrity": "sha512-+FHtYTvGxgFoX3oRs7soz6JHizGv50Q26WJN6PWtXuTLXRfkfUpDUTRuoTA/kiZVVt8NMeMpsPQLh9h++ReUjQ==",
+    "gitHead": null
+  },
+  {
+    "name": "@vue/runtime-core",
+    "version": "3.5.46",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/vuejs/core.git",
+      "directory": "packages/runtime-core"
+    },
+    "resolved": "https://registry.npmjs.org/@vue/runtime-core/-/runtime-core-3.5.46.tgz",
+    "integrity": "sha512-eJUzKAUaHAmtnys/l9qduPzUnBrYMkmsCU7TN+vbSOSpm8kcETT7nacKxIO4MBej/XiOraVzq+lSeZv7o1//jQ==",
+    "gitHead": null
+  },
+  {
+    "name": "@vue/runtime-dom",
+    "version": "3.5.46",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/vuejs/core.git",
+      "directory": "packages/runtime-dom"
+    },
+    "resolved": "https://registry.npmjs.org/@vue/runtime-dom/-/runtime-dom-3.5.46.tgz",
+    "integrity": "sha512-6L7lbBvXTYBFFjIt25a0pgdpmn3Ns8RqUnNVibRzF4bgyiWJvqOhKEV5MXYWKlCttZE3aGeJN8mveo+6IrIKXA==",
+    "gitHead": null
+  },
+  {
+    "name": "@vue/shared",
+    "version": "3.5.46",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/vuejs/core.git",
+      "directory": "packages/shared"
+    },
+    "resolved": "https://registry.npmjs.org/@vue/shared/-/shared-3.5.46.tgz",
+    "integrity": "sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==",
+    "gitHead": null
+  },
+  {
+    "name": "dompurify",
+    "version": "3.5.0",
+    "license": "(MPL-2.0 OR Apache-2.0)",
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/cure53/DOMPurify.git"
+    },
+    "resolved": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.0.tgz",
+    "integrity": "sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==",
+    "gitHead": "dbed59119d6761e4fc321a4173355f77b2ee29db"
+  },
+  {
+    "name": "escape-html",
+    "version": "1.0.3",
+    "license": "MIT",
+    "repository": "component/escape-html",
+    "resolved": "https://registry.npmjs.org/escape-html/-/escape-html-1.0.3.tgz",
+    "integrity": "sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==",
+    "gitHead": "7ac2ea3977fcac3d4c5be8d2a037812820c65f28"
+  },
+  {
+    "name": "openpgp",
+    "version": "6.3.3",
+    "license": "LGPL-3.0+",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/openpgpjs/openpgpjs"
+    },
+    "resolved": "https://registry.npmjs.org/openpgp/-/openpgp-6.3.3.tgz",
+    "integrity": "sha512-W0foQI+Zb7/TCy7Z50gqZejYe3oJkiZJ9OSV4ImuRT8MmoKOJhtAMvRm6w9STlyYluLiuezG7+0Qdqbcmmx7ig==",
+    "gitHead": "804cf464668fa088e20f7d3fe4501e39aa4cd4e1"
+  },
+  {
+    "name": "semver",
+    "version": "7.8.6",
+    "license": "ISC",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/npm/node-semver.git"
+    },
+    "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+    "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+    "gitHead": "b37b033b585ad5e575afeccadb426ea41bc6cea4"
+  },
+  {
+    "name": "typescript-event-target",
+    "version": "1.1.2",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/DerZade/typescript-event-target.git"
+    },
+    "resolved": "https://registry.npmjs.org/typescript-event-target/-/typescript-event-target-1.1.2.tgz",
+    "integrity": "sha512-TvkrTUpv7gCPlcnSoEwUVUBwsdheKm+HF5u2tPAKubkIGMfovdSizCTaZRY/NhR8+Ijy8iZZUapbVQAsNrkFrw==",
+    "gitHead": "90e2033d6ec9c85374367a19bbc1a87702dc663b"
+  },
+  {
+    "name": "vue-router",
+    "version": "5.5.3",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/vuejs/router.git"
+    },
+    "resolved": "https://registry.npmjs.org/vue-router/-/vue-router-5.5.3.tgz",
+    "integrity": "sha512-F3uyE2siuOC8QLxR3YAdqtxTEgLM/+rc0Fvej7/DVo6YTY5RgLBQpm1+fYP26ITjD3Fg5rDWuzBKxIB6rjlt1w==",
+    "gitHead": null
+  }
+]
