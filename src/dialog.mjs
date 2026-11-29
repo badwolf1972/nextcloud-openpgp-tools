@@ -55,6 +55,15 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
                     <label for="pgp-password">Password</label>
                     <input id="pgp-password" type="password" data-bwignore="true"
                         autocomplete="new-password">
+                    <div id="pgp-password-guidance" hidden>
+                        <small>
+                            Use a unique password of at least 16 characters
+                            or a long, randomly generated passphrase.
+                            Forgotten passwords cannot be recovered
+                            by OpenPGP Tools.
+                        </small>
+                        <div id="pgp-password-warning" aria-live="polite"></div>
+                    </div>
                 </div>
 
                 <div class="pgp-field" id="pgp-confirm-field">
@@ -183,6 +192,35 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
             }
         }
 
+        function updatePasswordGuidance() {
+            const enabled =
+                !decrypt && $('pgp-method').value === 'password';
+
+            const input = $('pgp-password');
+            const guidance = $('pgp-password-guidance');
+            const warning = $('pgp-password-warning');
+
+            guidance.hidden = !enabled;
+
+            if (enabled) {
+                input.setAttribute(
+                    'aria-describedby', 'pgp-password-guidance'
+                );
+            } else {
+                input.removeAttribute('aria-describedby');
+            }
+
+            const length = enabled ? [...input.value].length : 0;
+
+            const message = length > 0 && length < 16
+                ? 'Warning: short passwords are easier to guess.'
+                : '';
+
+            if (warning.textContent !== message) {
+                warning.textContent = message;
+            }
+        }
+
         function updateMethod() {
             const keyMode = $('pgp-method').value === 'key';
 
@@ -195,6 +233,7 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
             $('pgp-confirm').value = '';
             $('pgp-passphrase').value = '';
             $('pgp-key').value = '';
+            updatePasswordGuidance();
         }
 
         function updateFilename() {
@@ -204,6 +243,10 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
         }
 
         $('pgp-armor-field').hidden = decrypt;
+
+        $('pgp-password').addEventListener(
+            'input', updatePasswordGuidance
+        );
 
         $('pgp-method').addEventListener('change', updateMethod);
         $('pgp-armor').addEventListener('change', updateFilename);
@@ -411,6 +454,7 @@ export function showOpenPGPDialog(node, folder, decrypt = false) {
                     $('pgp-confirm').value = '';
                     $('pgp-passphrase').value = '';
                     $('pgp-key').value = '';
+                    updatePasswordGuidance();
 
                     if (keyData instanceof Uint8Array) keyData.fill(0);
                     if (data instanceof Uint8Array) data.fill(0);
