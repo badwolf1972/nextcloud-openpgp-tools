@@ -10,6 +10,9 @@
     <author>Martin Cooper</author>
     <namespace>OpenPGPTools</namespace>
     <category>security</category>
+    <website>https://github.com/badwolf1972/nextcloud-openpgp-tools</website>
+    <bugs>https://github.com/badwolf1972/nextcloud-openpgp-tools/issues</bugs>
+    <repository type="git">https://github.com/badwolf1972/nextcloud-openpgp-tools.git</repository>
     <dependencies>
         <nextcloud min-version="35" max-version="35"/>
     </dependencies>
