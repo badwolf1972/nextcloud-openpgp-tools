@@ -324,6 +324,29 @@ try {
     };
 
     const unsafeUrls = [
+        ['Empty URL', ''],
+        ['Null URL', null],
+        ['Undefined URL', undefined],
+        ['Numeric URL', 123],
+        ['Leading whitespace', ' ' + prefix + '/file.bin'],
+        ['Trailing whitespace', prefix + '/file.bin '],
+        ['Raw backslash', prefix + '/folder\\file.bin'],
+        ['Raw tab', prefix + '/fi\tle.bin'],
+        ['Raw newline', prefix + '/fi\nle.bin'],
+        ['Raw carriage return', prefix + '/fi\rle.bin'],
+        ['Raw null byte', prefix + '/file\x00.bin'],
+        ['Raw DEL character', prefix + '/file\x7f.bin'],
+        ['Internal parent traversal',
+            prefix + '/folder/../file.bin'],
+        ['Internal current directory',
+            prefix + '/./file.bin'],
+        ['Encoded internal parent traversal',
+            prefix + '/folder/%2e%2e/file.bin'],
+        ['Encoded current directory',
+            prefix + '/%2e/file.bin'],
+        ['Mixed encoded traversal',
+            prefix + '/folder/.%2e/file.bin'],
+
         ['External domain',
             'https://external.example.invalid/file.bin'],
 
@@ -462,6 +485,67 @@ try {
 
     console.log('PASS: Non-WebDAV destination rejected');
 
+    // Valid URL compatibility tests.
+    const validPaths = [
+        'ordinary',
+        'My%20Documents',
+        'caf%C3%A9',
+        '100%25%20complete',
+        'literal%2520',
+        '%E6%97%A5%E6%9C%AC%E8%AA%9E',
+        'Test%20%5B2026%5D',
+        'Test%20%231',
+    ];
+
+    for (const component of validPaths) {
+        const absolutePath = prefix + '/' + component;
+
+        for (const relative of [false, true]) {
+            const source = relative
+                ? new URL(absolutePath).pathname
+                : absolutePath;
+
+            const label = relative ? 'relative' : 'absolute';
+
+            globalThis.fetch = async (url, options) => {
+                assert.equal(url.href, absolutePath + '/test.bin');
+                assert.equal(options.method, 'GET');
+                return new Response(data);
+            };
+
+            assert.deepEqual(
+                await readFile({
+                    ...node,
+                    encodedSource: source + '/test.bin',
+                }),
+                data
+            );
+
+            console.log(
+                'PASS: Valid download URL -', label, component
+            );
+
+            globalThis.fetch = async (url, options) => {
+                assert.equal(url.href, absolutePath + '/output.pgp');
+                assert.equal(options.method, 'PUT');
+                assert.deepEqual(options.body, data);
+                return new Response(null, { status: 201 });
+            };
+
+            assert.equal(
+                await saveFile({
+                    ...folder,
+                    encodedSource: source,
+                }, 'output.pgp', data),
+                true
+            );
+
+            console.log(
+                'PASS: Valid upload URL -', label, component
+            );
+        }
+    }
+
     // WebDAV metadata validation.
     const metadataFolder = {
         ...folder,
@@ -537,6 +621,67 @@ try {
     assert.equal(event.file.displayname, 'output.pgp');
 
     console.log('PASS: Valid metadata and file-created event');
+
+    // A genuine zero-byte file must remain valid.
+    globalThis.testFileEvents.length = 0;
+
+    globalThis.fetch = async () => new Response(
+        validMetadata.replace(
+            '<d:getcontentlength>4</d:getcontentlength>',
+            '<d:getcontentlength>0</d:getcontentlength>'
+        ),
+        { status: 207 }
+    );
+
+    await notifyFileCreated(metadataFolder, 'output.pgp');
+
+    assert.equal(globalThis.testFileEvents.length, 1);
+    assert.equal(globalThis.testFileEvents[0].file.size, 0);
+
+    console.log('PASS: Zero-byte file metadata');
+
+    // Reject malformed numeric metadata.
+    const invalidNumbers = [
+        ['Empty', ''],
+        ['Whitespace', '   '],
+        ['Fractional', '1.5'],
+        ['Hexadecimal', '0x10'],
+        ['Scientific notation', '1e3'],
+        ['Unsafe integer', '9007199254740992'],
+        ['Explicit positive sign', '+4'],
+        ['Infinity', 'Infinity'],
+    ];
+
+    for (const [label, value] of invalidNumbers) {
+        for (const [field, original] of [
+            ['d:getcontentlength', '4'],
+            ['oc:fileid', '12345'],
+        ]) {
+            globalThis.testFileEvents.length = 0;
+
+            const xml = validMetadata.replace(
+                `<${field}>${original}</${field}>`,
+                `<${field}>${value}</${field}>`
+            );
+
+            globalThis.fetch = async () =>
+                new Response(xml, { status: 207 });
+
+            await assert.rejects(
+                () => notifyFileCreated(
+                    metadataFolder, 'output.pgp'
+                ),
+                /Incomplete file metadata/
+            );
+
+            assert.equal(globalThis.testFileEvents.length, 0);
+
+            console.log(
+                'PASS: Rejected numeric metadata -',
+                field, label
+            );
+        }
+    }
 
     // Invalid metadata must never emit a file-created event.
     const invalidMetadata = [

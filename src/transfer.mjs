@@ -15,6 +15,36 @@ const TRANSFER_TIMEOUT = 300000;
 const METADATA_TIMEOUT = 10000;
 
 function validateDavUrl(source) {
+    // Reject unsafe input before the URL parser can normalise it.
+    if (
+        typeof source !== 'string' ||
+        !source ||
+        source !== source.trim() ||
+        /[\\\x00-\x1f\x7f]/.test(source)
+    ) {
+        throw new Error('Invalid or insecure file URL');
+    }
+
+    // Accept absolute HTTPS URLs and root-relative WebDAV paths.
+    // Validate the original path before URL normalisation.
+    const absolute = source.match(/^https:\/\/[^/?#]+(\/[^?#]*)?$/i);
+
+    let rawPath;
+
+    if (absolute) {
+        rawPath = absolute[1] || '/';
+    } else if (
+        source.startsWith('/') &&
+        !source.startsWith('//') &&
+        !/[?#]/.test(source)
+    ) {
+        rawPath = source;
+    } else {
+        throw new Error('Invalid or insecure file URL');
+    }
+
+    validateDavPath(rawPath);
+
     const user = getCurrentUser();
 
     if (!user) {
@@ -372,9 +402,24 @@ export async function notifyFileCreated(folder, filename) {
 
     const get = (ns, name) => properties.get(ns + '|' + name);
 
-    const id = Number(get(oc, 'fileid'));
+    // Require decimal integer metadata before numeric conversion.
+    const parseDecimalInteger = value => {
+        if (
+            typeof value !== 'string' ||
+            !value ||
+            /[^0-9]/.test(value)
+        ) {
+            return NaN;
+        }
+
+        const number = Number(value);
+
+        return Number.isSafeInteger(number) ? number : NaN;
+    };
+
+    const id = parseDecimalInteger(get(oc, 'fileid'));
     const permissionString = get(oc, 'permissions');
-    const size = Number(
+    const size = parseDecimalInteger(
         get(dav, 'getcontentlength') ?? get(oc, 'size')
     );
 
