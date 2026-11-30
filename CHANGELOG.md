@@ -1,3 +1,16 @@
+## 0.1.1 - 2026-11-30
+
+### Added
+- Dedicated OpenPGP Tools application icon.
+- Branded Nextcloud App Store catalogue banner.
+- Screenshots of the encryption and decryption dialogues.
+- Screenshot of the Nextcloud Files menu integration.
+
+### Notes
+- Cosmetic and documentation update only.
+- No changes to encryption, decryption or security logic.
+- Nextcloud 35 compatibility retained.
+
 # Changelog
 
 ## 0.1.0 - Initial release

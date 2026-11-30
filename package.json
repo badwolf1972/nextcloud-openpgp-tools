@@ -1,6 +1,6 @@
 {
   "name": "openpgp_tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Client-side OpenPGP encryption and decryption for Nextcloud",
   "main": "index.js",
   "scripts": {
