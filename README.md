@@ -1,7 +1,13 @@
 # OpenPGP Tools for Nextcloud
 
+<p align="center">
+  <img src="img/banner.png" alt="OpenPGP Tools" width="800">
+</p>
+
 Client-side OpenPGP file encryption and decryption
 integrated directly into the Nextcloud Files interface.
+
+**Available from the [Nextcloud App Store](https://apps.nextcloud.com/apps/openpgp_tools).**
 
 ## Features
 
@@ -16,6 +22,24 @@ integrated directly into the Nextcloud Files interface.
 - Protection against accidental file overwriting.
 - Original files remain unchanged.
 - No external cryptographic services required.
+
+## Screenshots
+
+### Encryption and decryption
+
+<p align="center">
+  <img src="img/encrypt.png" alt="OpenPGP encryption dialogue" width="45%">
+  <img src="img/decrypt.png" alt="OpenPGP decryption dialogue" width="45%">
+</p>
+
+### Nextcloud Files integration
+
+OpenPGP Tools integrates directly into the existing
+Nextcloud Files action menu.
+
+<p align="center">
+  <img src="img/file-menu.png" alt="OpenPGP file action menu" width="212">
+</p>
 
 ## Requirements
 
